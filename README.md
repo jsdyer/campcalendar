@@ -14,6 +14,8 @@ Quantiles use the nearest-rank convention, so each displayed day is an observed 
 
 [Browse the park and arrival-month guides](https://coolcode.ca/campcalendar/parks/). Each uses at least 100 recorded reservations in the saved edition. The source pools all covered years. The park directory and its sitemap rebuild from the validated snapshot. Each month guide opens the comparison with its park and month selected. Nova Scotia Parks publishes [current reservation dates and availability](https://parks.novascotia.ca/make-reservation).
 
+The [July RV field note](https://coolcode.ca/field-notes/booking-july-rv-campsites-in-nova-scotia/) compares Rissers Beach and Graves Island. Its links open Camp Calendar with both parks, arrival month, equipment and arrival days selected. Invalid URL selections fall back to the ordinary controls.
+
 ## Data and updates
 
 [Nova Scotia provincial park reservations](https://data.novascotia.ca/datasets/4zt7-x443) supplies the underlying records. A monthly GitHub Action downloads the sources and validates the complete edition. The homepage reads the arrival years, count and retrieval date from [status metadata](https://coolcode.ca/campcalendar/data/status.json). The date records when the upstream data was read. Each archive retains its original coverage. When a refresh fails the previously published edition remains available.

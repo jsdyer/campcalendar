@@ -44,6 +44,11 @@ try{
    el("left").value=query.get("park");
    if(el("left").value===el("right").value)el("right").value=status.parks.find(p=>p!==el("left").value) || el("left").value;
  }
- if(query.has("month") && [...el("month").options].some(o=>o.value===query.get("month")))el("month").value=query.get("month");
+ const comparison = query.get("compare");
+ if(status.parks.includes(comparison) && comparison !== el("left").value) el("right").value = comparison;
+ for (const id of ["month","type","day"]) {
+   const value = query.get(id);
+   if ([...el(id).options].some(option => option.value === value)) el(id).value = value;
+ }
  document.querySelector("form").addEventListener("change",render);await render();
 }catch{el("notice").textContent="The reservation snapshot is unavailable. See Sources & method.";}

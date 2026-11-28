@@ -49,6 +49,11 @@ def main():
                 assert page.locator("#month").input_value() == "7"
                 page.locator("#result article").first.get_by_role("link",name="Read the park booking guide").click()
                 assert page.url == base + "parks/rissers-beach/july/"
+                page.goto(base + "?park=Graves+Island&compare=Rissers+Beach&month=7&type=RV&day=weekend")
+                page.locator("#result article").first.wait_for()
+                for key, value in {"left":"Graves Island", "right":"Rissers Beach", "month":"7", "type":"RV", "day":"weekend"}.items():
+                    assert page.locator("#" + key).input_value() == value
+                assert "Graves Island" in page.locator("#result article").first.inner_text()
                 offline = browser.new_page(java_script_enabled=False, viewport={"width":320,"height":640})
                 offline.goto(base)
                 offline.get_by_role("link", name="Browse park and month guides").click()

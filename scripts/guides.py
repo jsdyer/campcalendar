@@ -146,6 +146,9 @@ def park_page(stage, status, months, park, m, eligible):
         body += '<section><h2>How much lead time did people use?</h2>'
         labels = ("Same day", "1–7 days", "8–30 days", "31–90 days", "91 or more days")
         body += table(["Booked before arrival", "Bookings", "Share"], [[l, f"{n:,}", f"{n/count:.1%}"] for l,n in zip(labels,stats[4:])]) + "</section>"
+    if m == 7 and park in {"Rissers Beach", "Graves Island"}:
+        article = "https://coolcode.ca/field-notes/booking-july-rv-campsites-in-nova-scotia/"
+        body += f'<p>{link(article, "Compare July RV booking times at Rissers Beach and Graves Island")} for the same arrival days.</p>'
     month_rows = []
     for num in eligible:
         row = months[num][park]["all/all"]
