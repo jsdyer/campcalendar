@@ -3,7 +3,7 @@
 [Open Camp Calendar](https://coolcode.ca/campcalendar/)
 
 <!-- coolcode:guide -->
-Select July, RV and Friday or Saturday to compare the booking lead time at Rissers Beach with Graves Island. The percentile range covers the middle half of successful bookings.
+Open the July guide for Rissers Beach to compare how early tent and RV campers reserved, then compare a second park with the same arrival month. The percentile range covers the middle half of successful bookings.
 <!-- /coolcode:guide -->
 
 ## Reading the records
@@ -11,6 +11,8 @@ Select July, RV and Friday or Saturday to compare the booking lead time at Risse
 The importer streams the provincial reservation CSV. It includes ordinary campsites with a tent or RV, at least one booked night, a parseable arrival date and a creation date on or before arrival. It treats Friday and Saturday arrivals as weekend starts. The published snapshot groups reservations by park, arrival month, equipment and arrival-day group. Individual booking records and customer fields stay out of the browser dataset.
 
 Quantiles use the nearest-rank convention, so each displayed day is an observed lead time. The bar denominators are all qualifying records for each selected park. The tool cannot measure unfilled sites or unsuccessful searches. All covered years are pooled.
+
+[Browse the park and arrival-month guides](https://coolcode.ca/campcalendar/parks/). Each uses at least 100 recorded reservations in the saved edition. The source pools all covered years. The park directory and its sitemap rebuild from the validated snapshot. Each month guide opens the comparison with its park and month selected. Nova Scotia Parks publishes [current reservation dates and availability](https://parks.novascotia.ca/make-reservation).
 
 ## Data and updates
 

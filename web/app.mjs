@@ -1,14 +1,20 @@
 import {el,node,read,option,format} from "./shared.mjs";
 import {bands,summarize} from "./model.mjs";
 const cache=new Map();
+const guideRoutes=JSON.parse(el("guide-routes").textContent);
 let change=0;
-function panel(park,s){
+function panel(park,month,s){
   const box=node("article");box.append(node("h2",park));
   if(!s){box.append(node("p","No matching recorded stays."));return box;}
   box.append(node("span","Median booking lead"),node("p",s.median+" days","large"),node("p","Middle half of bookings · "+s.lower+"–"+s.upper+" days ahead"),node("h3",format.format(s.count)+" reservations"));
   for(const [i,b] of s.buckets.entries()){
     const row=node("div",undefined,"barrow"),track=node("div",undefined,"track"),bar=node("i");
     bar.style.width=b.pct+"%"; track.append(bar); row.append(node("span",bands[i]),track,node("span",b.pct.toFixed(1)+"%","number"));row.title=format.format(b.n)+" reservations";box.append(row);
+  }
+  const guide=guideRoutes[park]?.[month] || guideRoutes[park]?.[0];
+  if(guide){
+    const nav=node("p"), anchor=node("a","Read the park booking guide");
+    anchor.href=guide;nav.append(anchor);box.append(nav);
   }
   return box;
 }
@@ -19,7 +25,7 @@ async function render(){
     const cells=await cache.get(month);
     if(selected!==change)return;
     const type=el("type").value, day=el("day").value;
-    el("result").replaceChildren(...["left","right"].map(id=>panel(el(id).value,summarize(cells,el(id).value,type,day))));
+    el("result").replaceChildren(...["left","right"].map(id=>panel(el(id).value,month,summarize(cells,el(id).value,type,day))));
     el("notice").textContent="Arrival years "+years+" · Percentages are calculated within each selection.";
   }catch{
     cache.delete(month);
@@ -33,5 +39,11 @@ try{
  for(const p of status.parks){option("left",p,p);option("right",p,p);}
  el("left").value="Rissers Beach";el("right").value="Graves Island";option("month","All months","0");
  for(const m of status.months)option("month",new Intl.DateTimeFormat("en-CA",{month:"long",timeZone:"UTC"}).format(Date.UTC(2000,m-1,15)),m);
+ const query=new URLSearchParams(location.search);
+ if(status.parks.includes(query.get("park"))){
+   el("left").value=query.get("park");
+   if(el("left").value===el("right").value)el("right").value=status.parks.find(p=>p!==el("left").value) || el("left").value;
+ }
+ if(query.has("month") && [...el("month").options].some(o=>o.value===query.get("month")))el("month").value=query.get("month");
  document.querySelector("form").addEventListener("change",render);await render();
 }catch{el("notice").textContent="The reservation snapshot is unavailable. See Sources & method.";}

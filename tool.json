@@ -47,5 +47,9 @@
         ]
       }
     ]
+  },
+  "result_directory": {
+    "path": "parks/",
+    "title": "Nova Scotia campground booking histories by park and arrival month"
   }
 }
