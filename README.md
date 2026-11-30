@@ -4,6 +4,8 @@
 
 <!-- coolcode:guide -->
 Open the July guide for Rissers Beach to compare how early tent and RV campers reserved, then compare a second park with the same arrival month. The percentile range covers the middle half of successful bookings.
+
+The Nova Scotia BurnSafe map and provincial park rules are linked beside the trip planner for checks on the day of the visit.
 <!-- /coolcode:guide -->
 
 ## Reading the records
