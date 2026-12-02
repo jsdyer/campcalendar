@@ -64,7 +64,7 @@ def build(root=ROOT):
                 raise ValueError(f"Missing template placeholder: {placeholder}")
             page = page.replace(placeholder, escape(tool[key], quote=True))
         route = guides.get("Rissers Beach", {}).get("7")
-        example = link(route, "July at Rissers Beach") if route else ""
+        example = link(route + "#booking-season", "Explore the Rissers Beach booking season") if route else ""
         route_json = json.dumps(guides, ensure_ascii=False).replace("<", "\\u003c")
         page = page.replace("{{GUIDE_EXAMPLE}}", example).replace("{{GUIDE_ROUTES}}", route_json)
         if re.search(r"\{\{[A-Z_]+\}\}", page):

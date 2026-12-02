@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import json
 import shutil
 import os
 import tempfile
@@ -43,6 +44,33 @@ def main():
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
                 base = f"http://127.0.0.1:{server.server_port}/campcalendar/"
                 page.goto(base + "parks/rissers-beach/july/")
+                july = json.loads((ROOT / "dist/data/month-7.json").read_text())["Rissers Beach"]
+                august = json.loads((ROOT / "dist/data/month-8.json").read_text())["Rissers Beach"]["RV/weekend"]
+                season = page.locator("#booking-season")
+                yearly = json.loads((ROOT / "dist/data/month-0.json").read_text())["Rissers Beach"]["all/all"][0]
+                july_column = season.locator("a[data-month='7']")
+                width = july_column.evaluate("column => parseFloat(column.style.width)")
+                assert abs(width / 100 - july["all/all"][0] / yearly) < 0.000001
+                height = july_column.locator(".b4").evaluate("band => parseFloat(band.style.height)")
+                assert abs(height / 100 - july["all/all"][-1] / july["all/all"][0]) < 0.000001
+                assert f"{july['all/all'][0]:,} reservations" in season.locator("#season-readout").inner_text()
+                season.get_by_label("Equipment", exact=True).select_option("RV")
+                season.get_by_label("Arrival day", exact=True).select_option("weekend")
+                assert f"{july['RV/weekend'][0]:,} reservations" in season.locator("#season-readout").inner_text()
+                assert f"{july['RV/weekend'][2]} days" in season.locator("#season-readout").inner_text()
+                season.get_by_label("Month widths").select_option("equal")
+                assert season.locator(".season-month:visible").count() == 12
+                empty = season.locator(".empty-month")
+                if empty.count():
+                    empty.first.focus()
+                    empty.first.press("Enter")
+                    assert "No matching reservations" in season.locator("#season-readout").inner_text()
+                    assert not season.locator(".season-breakdown").is_visible()
+                season.locator("a[data-month='8']").click()
+                assert f"{august[0]:,} reservations" in season.locator("#season-readout").inner_text()
+                season.locator("summary").click()
+                assert f"{august[-1]:,}" in season.locator("#season-row-8").inner_text()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 page.get_by_role("link", name="Compare this selection with another park").click()
                 page.locator("#result article").first.wait_for()
                 assert page.locator("#left").input_value() == "Rissers Beach"
@@ -60,6 +88,10 @@ def main():
                 offline.get_by_role("link",name="Rissers Beach",exact=True).click()
                 offline.get_by_role("link",name="July",exact=True).click()
                 assert "July" in offline.locator("h1").inner_text()
+                assert f"{july['all/all'][0]:,}" in offline.locator("#season-readout").inner_text()
+                assert not offline.locator(".season-controls").is_visible()
+                offline.locator(".season-table summary").click()
+                assert f"{july['all/all'][-1]:,}" in offline.locator("#season-row-7").inner_text()
                 assert offline.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 assert not errors, errors
                 browser.close()

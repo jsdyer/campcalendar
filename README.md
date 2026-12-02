@@ -3,7 +3,7 @@
 [Open Camp Calendar](https://coolcode.ca/campcalendar/)
 
 <!-- coolcode:guide -->
-Open the July guide for Rissers Beach to compare how early tent and RV campers reserved, then compare a second park with the same arrival month. The percentile range covers the middle half of successful bookings.
+Use the booking season mosaic in any park guide to see which arrival months were busiest and how far ahead campers booked. Select a month for its exact split, filter to RVs on Friday or Saturday, or give all months equal width to inspect the quieter ones. The percentile range covers the middle half of successful bookings.
 
 The Nova Scotia BurnSafe map and provincial park rules are linked beside the trip planner for checks on the day of the visit.
 <!-- /coolcode:guide -->
@@ -17,6 +17,8 @@ Quantiles use the nearest-rank convention, so each displayed day is an observed 
 [Browse the park and arrival-month guides](https://coolcode.ca/campcalendar/parks/). Each uses at least 100 recorded reservations in the saved edition. The source pools all covered years. The park directory and its sitemap rebuild from the validated snapshot. Each month guide opens the comparison with its park and month selected. Nova Scotia Parks publishes [current reservation dates and availability](https://parks.novascotia.ca/make-reservation).
 
 The [July RV field note](https://coolcode.ca/field-notes/booking-july-rv-campsites-in-nova-scotia/) compares Rissers Beach and Graves Island. Its links open Camp Calendar with both parks, arrival month, equipment and arrival days selected. Invalid URL selections fall back to the ordinary controls.
+
+The [Rissers Beach booking season](https://coolcode.ca/campcalendar/parks/rissers-beach/july/#booking-season) uses column width for the share of reservations arriving each month and colour height for the share in each booking window within that month. The five windows run from same-day through 91 or more days ahead. All twelve months are available in the inspector and the counts table. The unfiltered chart and exact month-by-month counts are part of each guide’s HTML.
 
 ## Data and updates
 

@@ -4,6 +4,7 @@ import json
 import re
 import unicodedata
 from html import escape
+from season import mosaic
 from urllib.parse import urlencode
 from xml.etree import ElementTree as ET
 
@@ -119,7 +120,7 @@ def park_page(stage, status, months, park, m, eligible):
     heading = f"How early did campers book {park_name}{when}?"
     span = f'{status["years"][0]}–{status["years"][-1]}'
     description = (f"Campers at {park_name} booked a median of {median} days ahead for {period} in the {span} "
-                   f"archive of Nova Scotia campsite reservations. Compare equipment and arrival days.")
+                   f"archive of Nova Scotia campsite reservations. See the monthly booking mosaic by equipment and arrival day.")
     lead = (f'The median reservation was made <strong>{days(median)}</strong> across <strong>{count:,}</strong> '
             f'{"recorded " + MONTH[m] if m else "recorded"} arrivals in the {span} provincial archive.')
     query = urlencode({"park": park, "month": str(m)})
@@ -127,6 +128,7 @@ def park_page(stage, status, months, park, m, eligible):
             f'{sum(stats[4:6]):,} ({sum(stats[4:6])/count:.0%}) were made within a week of arrival, including same-day bookings.</p>'
             f'<div class="guide-actions">{link(root + "?" + query, "Compare this selection with another park","action")}'
             f'{link(BOOKING, "Check current booking dates and availability")}</div>')
+    body += mosaic(months, park, park_name, m, status["years"], root)
     rows = []
     groups = months[m][park]
     for label_text, key in [("Tent", "Tent/all"), ("RV", "RV/all"), ("Friday or Saturday", "all/weekend"), ("Sunday to Thursday", "all/weekday")]:

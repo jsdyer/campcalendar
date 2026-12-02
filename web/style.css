@@ -23,3 +23,36 @@
 .guide-list span{font-size:.9rem}
 footer.inner{border-top:1px solid var(--rule);padding-block:1rem}
 @media(max-width:450px){.guide table{font-size:.88rem}.guide table th,.guide table td{padding:.4rem .2rem}}
+
+.booking-season { margin:1.8rem 0 2.4rem; padding:clamp(.85rem,2.4vw,1.55rem); background:#fffdf4; border:1px solid #b9b9a4; border-top:4px solid #285d49; scroll-margin-top:1rem }
+.season-heading { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.1rem .8rem }
+.guide .season-heading h2 { margin:0; font-size:clamp(1.55rem,3.4vw,2.25rem) }
+.season-heading>span,.season-source { font-size:.87rem; color:#465547 }
+.booking-season>p { margin:.45rem 0 .8rem }
+.season-legend { display:flex; flex-wrap:wrap; gap:.25rem 1rem; font-size:.9rem }
+.season-legend span { display:inline-flex; align-items:center; gap:.32rem }
+.season-legend i { width:.73rem; height:.73rem; border-radius:2px }
+.b0 { background:#f0cf87 } .b1 { background:#d48b55 } .b2 { background:#a7563b } .b3 { background:#69a99b } .b4 { background:#215944 }
+.season-plot { display:flex; gap:.4rem; margin:1rem 0 0 }
+.season-scale { align-self:stretch; display:flex; flex-direction:column; justify-content:space-between; align-items:flex-end; padding-bottom:1.45rem; width:2.2rem; font-size:.72rem; color:#4b594f; font-variant-numeric:tabular-nums }
+.season-columns { display:flex; flex:1; min-width:0; background:linear-gradient(to top,#fffdf4 1.45rem,transparent 1.45rem),repeating-linear-gradient(135deg,#fcfaf0 0 4px,#e9e7d8 4px 6px) }
+.season-month { display:block; min-width:0; container-type:inline-size; position:relative; text-decoration:none; color:#253a31 }
+.month-face { position:relative; display:flex; flex-direction:column-reverse; height:clamp(8.5rem,23vw,13rem); overflow:hidden }
+.month-face::after { content:""; position:absolute; inset:0; box-shadow:inset -1px 0 #fff9; pointer-events:none }
+.season-band { display:block; flex:none }
+.season-month.is-selected .month-name { border-bottom:2px solid #244c3b; font-weight:750 }
+.season-month:focus-visible { z-index:1; outline:3px solid #222; outline-offset:2px }
+.month-name { display:block; height:1.45rem; text-align:center; background:#fffdf4; overflow:hidden; white-space:nowrap; font:550 .8rem/1.35rem system-ui,sans-serif }
+@container (max-width: 1.72rem) { .month-name { color:transparent } }
+.season-controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(7.3rem,100%),1fr)); gap:.5rem .75rem; margin-top:.9rem }
+.season-controls label { font-size:.86rem }
+.season-controls select { padding:.4rem; margin-top:.15rem }
+.booking-season [hidden] { display:none }
+.guide #season-readout { color:#274d3c; font-size:1rem; margin:1rem 0 .35rem; line-height:1.4 }
+.season-breakdown { display:flex; flex-wrap:wrap; gap:.35rem 1rem; padding:0; margin:0; list-style:none }
+.season-breakdown li { display:flex; flex-direction:column; font-variant-numeric:tabular-nums }
+.season-breakdown li span { font-size:.78rem; color:#435247 }
+.season-table { margin:.85rem 0 .55rem; padding:.5rem 0 }
+.season-table>div { overflow:auto }
+.guide .season-table table { min-width:32rem; font-size:.85rem }
+.season-source { margin-bottom:0!important }
