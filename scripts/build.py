@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build a browser tool using Python's standard library; no network required."""
 from html import escape
+from launches import build_launches
 from guides import build_guides, link
 import json
 from pathlib import Path
@@ -55,6 +56,7 @@ def build(root=ROOT):
     with tempfile.TemporaryDirectory(prefix="coolcode-tool-") as temporary:
         stage = Path(temporary) / "site"
         shutil.copytree(web, stage)
+        build_launches(stage)
         guides = build_guides(stage)
         index = stage / "index.html"
         page = index.read_text(encoding="utf-8")

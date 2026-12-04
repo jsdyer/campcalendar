@@ -46,7 +46,7 @@ class BuildTests(unittest.TestCase):
         self.assertIn(f"{july[2]} days ahead", page)
         self.assertIn("park=Rissers+Beach&amp;month=7", page)
         self.assertIn("current booking dates and availability", page)
-        expected = {"parks/"}
+        expected = {"parks/", "booking-dates/"}
         from guides import MIN_BOOKINGS, month_route
         for m in [0, *status["months"]]:
             rows = json.loads((dist / f"data/month-{m}.json").read_text())

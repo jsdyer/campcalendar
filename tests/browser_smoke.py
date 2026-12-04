@@ -109,6 +109,24 @@ def main():
                 offline.locator(".season-table summary").click()
                 assert f"{july['all/all'][-1]:,}" in offline.locator("#season-row-7").inner_text()
                 assert offline.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.goto(base)
+                page.locator('a[href="./booking-dates/"]').click()
+                page.locator('[name=q]').fill('petit gaspe')
+                assert 'Forillon' in page.locator('#dates li:visible').first.inner_text()
+                page.locator('[name=region]').select_option('Quebec')
+                page.reload()
+                assert page.locator('[name=q]').input_value() == 'petit gaspe'
+                assert page.locator('[name=region]').input_value() == 'Quebec'
+                with page.expect_download() as saved:
+                    page.locator('#dates li:visible a[download]').first.click()
+                assert b'DTSTART;VALUE=DATE:' in saved.value.path().read_bytes()
+                page.locator('[name=q]').fill('nonexistent campground')
+                assert 'No matching' in page.locator('[role=status]').inner_text()
+                page.get_by_role('button',name='Show all').click()
+                assert page.locator('#dates li:visible').count() >= 40
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                offline.goto(base + 'booking-dates/')
+                assert offline.locator('#dates li:visible').count() >= 40
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: comparison filters, project subpath and mobile layout")

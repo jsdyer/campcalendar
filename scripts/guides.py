@@ -175,7 +175,7 @@ def build_guides(stage):
     parks = sorted(p for p,g in months[0].items() if g["all/all"][0] >= MIN_BOOKINGS)
     if not parks or len({slug(p) for p in parks}) != len(parks):
         raise ValueError("Missing guides or duplicate park URLs")
-    routes = ["parks/"]
+    routes = ["parks/", "booking-dates/"]
     cards = []
     index = {}
     for park in parks:
@@ -190,7 +190,7 @@ def build_guides(stage):
     descr = 'Find historical tent and RV booking lead times for Nova Scotia provincial campgrounds. Compare arrival months, equipment, weekdays and weekends.'
     body = (f'<p>Choose a park, then an arrival month. Each guide covers at least {MIN_BOOKINGS} qualifying reservations. '
             f'The median is the middle booking lead time among the recorded stays.</p><ul class="guide-list">{"".join(cards)}</ul>'
-            f'<p>{link(BOOKING,"See current Nova Scotia Parks reservation dates")}</p>' + sources(status))
+            f'<p>{link(BOOKING,"See current Nova Scotia Parks reservation dates")} · {link("../booking-dates/","Parks Canada booking dates across Canada")}</p>' + sources(status))
     publish(stage,"parks/","Nova Scotia provincial park campsite booking guides",descr,"When did campers book Nova Scotia parks?",
             f'Explore booking histories for <strong>{len(parks)} provincial parks</strong> in the {status["years"][0]}–{status["years"][-1]} archive.',body,[("../","Camp Calendar")])
     xml = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")

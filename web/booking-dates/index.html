@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-CA" data-tool="campcalendar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{SEASON}} Parks Canada campsite reservation opening dates · Camp Calendar</title>
+<meta name="description" content="Find when Parks Canada bookings open for {{SEASON}}. Search by campground, park or province and save the opening date to your calendar.">
+<link rel="canonical" href="https://coolcode.ca/campcalendar/booking-dates/">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="./dates.css">
+<script type="module" src="./dates.mjs"></script>
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+<header>
+<nav class="inner top"><a href="../">← Camp Calendar</a><a href="https://coolcode.ca/">CoolCode.ca</a></nav>
+<div class="inner hero"><div>
+<h1>When can I book?</h1>
+<p>Parks Canada · {{SEASON}} season</p>
+<p>Find your campground, hike or shuttle. One park can have several opening dates.</p>
+</div></div>
+</header>
+<main class="inner">
+<p><strong>Checked {{CHECKED}}.</strong> Confirm changes and availability on the <a href="{{SOURCE}}#dates">official schedule</a> · <a href="https://reservation.pc.gc.ca/">Book with Parks Canada ↗</a></p>
+<form hidden>
+<label>Park, campground or activity
+<input name="q" type="search" placeholder="Try Jasper, Green Point or backcountry"></label>
+<label>Province or territory
+<select name="region"><option value="">All listed regions</option>{{REGIONS}}</select></label>
+<button type="reset">Show all</button>
+</form>
+<p>Times use the zone printed by Parks Canada. Each download saves an all-day calendar note with the opening time in its title. It won’t update automatically.</p>
+<p role="status"></p>
+<ul id="dates">{{CARDS}}</ul>
+<footer><p>Dates mark the start of reservations. Campsite stays begin separately. Some places appear in two regions. The Lake O’Hara day-use bus has a separate draw on the official schedule.</p>
+<p>Looking for a provincial park? <a href="../">Compare Nova Scotia booking history</a> · <a href="https://parks.novascotia.ca/make-reservation">Nova Scotia Parks reservations</a></p>
+<p>By Jeffrey Dyer · Based on the Parks Canada reservation schedule. This independent guide stores your filters in the link.</p></footer>
+</main>
+</body></html>

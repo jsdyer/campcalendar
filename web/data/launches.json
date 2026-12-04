@@ -1,0 +1,642 @@
+{
+  "season": 2027,
+  "checked": "2026-12-04",
+  "rows": [
+    {
+      "region": "Newfoundland and Labrador",
+      "park": "Gros Morne National Park",
+      "url": "https://parks.canada.ca/pn-np/nl/grosmorne/activ/camping",
+      "offers": [
+        "Berry Hill",
+        "Green Point",
+        "Shallow Bay",
+        "Trout River Pond",
+        "Lomond",
+        "Backcountry - Primitive",
+        "Backcountry - Long Range Mountains"
+      ],
+      "day": "2027-02-11",
+      "clock": "8:30 am NT",
+      "queue": false
+    },
+    {
+      "region": "Newfoundland and Labrador",
+      "park": "Terra Nova National Park",
+      "url": "https://parks.canada.ca/pn-np/nl/terranova/activ/camping",
+      "offers": [
+        "Newman Sound (long term campsites, Loops G, J & M)"
+      ],
+      "day": "2027-02-10",
+      "clock": "8:30 am NT",
+      "queue": false
+    },
+    {
+      "region": "Newfoundland and Labrador",
+      "park": "Terra Nova National Park",
+      "url": "https://parks.canada.ca/pn-np/nl/terranova/activ/camping",
+      "offers": [
+        "Malady Head",
+        "Newman Sound (excluding long term campsites)",
+        "Backcountry"
+      ],
+      "day": "2027-02-11",
+      "clock": "8:30 am NT",
+      "queue": false
+    },
+    {
+      "region": "Nova Scotia",
+      "park": "Cape Breton Highlands National Park",
+      "url": "https://parks.canada.ca/pn-np/ns/cbreton/activ/camping",
+      "offers": [
+        "Broad Cove",
+        "Cheticamp",
+        "Ingonish Beach",
+        "Mkwesaqtuk / Cap-Rouge",
+        "Fishing Cove Backcountry",
+        "Guided Hikes",
+        "Skyline Parking"
+      ],
+      "day": "2027-02-10",
+      "clock": "8 am AT",
+      "queue": false
+    },
+    {
+      "region": "Nova Scotia",
+      "park": "Kejimkujik National Park and National Historic Site",
+      "url": "https://parks.canada.ca/pn-np/ns/kejimkujik/activ/camping",
+      "offers": [
+        "Jeremy's Bay",
+        "Jakes Landing",
+        "Backcountry Camping",
+        "Group camping"
+      ],
+      "day": "2027-02-11",
+      "clock": "8 am AT",
+      "queue": false
+    },
+    {
+      "region": "Prince Edward Island",
+      "park": "Prince Edward Island National Park",
+      "url": "https://parks.canada.ca/pn-np/pe/pei-ipe/activ/camping",
+      "offers": [
+        "Cavendish",
+        "Stanhope"
+      ],
+      "day": "2027-02-10",
+      "clock": "8 am AT",
+      "queue": false
+    },
+    {
+      "region": "New Brunswick",
+      "park": "Fundy National Park",
+      "url": "https://parks.canada.ca/pn-np/nb/fundy/activ/camping",
+      "offers": [
+        "Chignecto North",
+        "Point Wolfe",
+        "Headquarters",
+        "Lakeview (Wolfe Lake)",
+        "Cannontown",
+        "Backcountry Camping"
+      ],
+      "day": "2027-02-05",
+      "clock": "8 am AT",
+      "queue": false
+    },
+    {
+      "region": "New Brunswick",
+      "park": "Kouchibouguac National Park",
+      "url": "https://parks.canada.ca/pn-np/nb/kouchibouguac/activ/camping",
+      "offers": [
+        "South Kouchibouguac",
+        "Côte-à-Fabien",
+        "Backcountry"
+      ],
+      "day": "2027-02-05",
+      "clock": "8 am AT",
+      "queue": false
+    },
+    {
+      "region": "Quebec",
+      "park": "Forillon National Park",
+      "url": "https://parks.canada.ca/pn-np/qc/forillon",
+      "offers": [
+        "Cap-Bon-Ami",
+        "Des-Rosiers",
+        "Petit-Gaspé",
+        "Backcountry Camping"
+      ],
+      "day": "2027-02-04",
+      "clock": "8 am ET",
+      "queue": false
+    },
+    {
+      "region": "Quebec",
+      "park": "La Mauricie National Park",
+      "url": "https://parks.canada.ca/pn-np/qc/mauricie/activ/camping",
+      "offers": [
+        "Rivière-à-la-Pêche",
+        "Wapizagonke",
+        "Mistagance",
+        "Canoe Camping (Backcountry)",
+        "La Clairière group camping",
+        "Saint-Jean-des-Piles Cabins",
+        "Daily Fishing"
+      ],
+      "day": "2027-02-04",
+      "clock": "8 am ET",
+      "queue": false
+    },
+    {
+      "region": "Quebec",
+      "park": "Mingan Archipelago National Park",
+      "url": "https://parks.canada.ca/pn-np/qc/mingan/activ/camping",
+      "offers": [
+        "Grande Île - Havre à Petit-Henri",
+        "Île du Havre - Anse des Noyés",
+        "Île du Havre - Havre au Sauvage",
+        "Île Niapiskau - Anse du Noroît",
+        "Île Nue de Mingan",
+        "Île Quarry - Baie Quarry East",
+        "Île Quarry - Baie Quarry West"
+      ],
+      "day": "2027-02-04",
+      "clock": "8 am ET",
+      "queue": false
+    },
+    {
+      "region": "Ontario",
+      "park": "Bethune Memorial House National Historic Site",
+      "url": "https://parks.canada.ca/lhn-nhs/on/bethune/activ",
+      "offers": [
+        "Private Guided Tours"
+      ],
+      "day": "2027-05-03",
+      "clock": "8 am ET",
+      "queue": false
+    },
+    {
+      "region": "Ontario",
+      "park": "Bruce Peninsula National Park",
+      "url": "https://parks.canada.ca/pn-np/on/bruce/activ/camping",
+      "offers": [
+        "Winter Camping 2026 - 2027"
+      ],
+      "day": "2026-11-17",
+      "clock": "9 am ET",
+      "queue": false
+    },
+    {
+      "region": "Ontario",
+      "park": "Bruce Peninsula National Park",
+      "url": "https://parks.canada.ca/pn-np/on/bruce/activ/camping",
+      "offers": [
+        "Cyprus Lake",
+        "Backcountry Camping (Bruce Trail)",
+        "Reservable Parking - Grotto",
+        "Reservable Parking - Halfway Log Dump"
+      ],
+      "day": "2027-02-03",
+      "clock": "8 am ET",
+      "queue": false
+    },
+    {
+      "region": "Ontario",
+      "park": "Fathom Five National Marine Park",
+      "url": "https://parks.canada.ca/amnc-nmca/on/fathomfive",
+      "offers": [
+        "Flowerpot Island"
+      ],
+      "day": "2027-02-03",
+      "clock": "8 am ET",
+      "queue": false
+    },
+    {
+      "region": "Ontario",
+      "park": "Georgian Bay Islands National Park",
+      "url": "https://parks.canada.ca/pn-np/on/georg/activ/camping",
+      "offers": [
+        "Cedar Spring",
+        "Christian Beach",
+        "Backcountry Camping (Tonch North & Honeymoon Bay)"
+      ],
+      "day": "2027-02-03",
+      "clock": "8 am ET",
+      "queue": false
+    },
+    {
+      "region": "Ontario",
+      "park": "Point Pelee National Park",
+      "url": "https://parks.canada.ca/pn-np/on/pelee",
+      "offers": [
+        "Camp Henry"
+      ],
+      "day": "2027-02-03",
+      "clock": "8 am ET",
+      "queue": false
+    },
+    {
+      "region": "Ontario",
+      "park": "Pukaskwa National Park",
+      "url": "https://parks.canada.ca/pn-np/on/pukaskwa/activ/camping",
+      "offers": [
+        "Backcountry Hiking",
+        "Backcountry Paddling",
+        "Hattie Cove - oTENTiks"
+      ],
+      "day": "2027-02-03",
+      "clock": "8 am ET",
+      "queue": false
+    },
+    {
+      "region": "Ontario",
+      "park": "Rideau Canal National Historic Site",
+      "url": "https://parks.canada.ca/lhn-nhs/on/rideau/activ/camping/otentik",
+      "offers": [
+        "Upper Nicholsons Lock 19",
+        "Kilmarnock Lock 24",
+        "Beveridges Lock 34",
+        "Newboro Lock 36",
+        "Upper Brewers Lock 44"
+      ],
+      "day": "2027-02-03",
+      "clock": "8 am ET",
+      "queue": false
+    },
+    {
+      "region": "Ontario",
+      "park": "Thousand Islands National Park",
+      "url": "https://parks.canada.ca/pn-np/on/1000/activ/camping",
+      "offers": [
+        "Aubrey Island",
+        "Beau Rivage Island",
+        "Camelot Island",
+        "Georgina Island",
+        "Gordon Island",
+        "Grenadier Island - East",
+        "McDonald Island",
+        "Mulcaster Island",
+        "Mallorytown Landing"
+      ],
+      "day": "2027-02-03",
+      "clock": "8 am ET",
+      "queue": false
+    },
+    {
+      "region": "Ontario",
+      "park": "Trent-Severn Waterway National Historic Site",
+      "url": "https://parks.canada.ca/lhn-nhs/on/trentsevern/activ/camping/otentik",
+      "offers": [
+        "Percy Reach - Lock 8",
+        "Meyers - Lock 9",
+        "Hagues Reach - Lock 10",
+        "Douro - Lock 24",
+        "Rosedale - Lock 35"
+      ],
+      "day": "2027-02-03",
+      "clock": "8 am ET",
+      "queue": false
+    },
+    {
+      "region": "Manitoba",
+      "park": "Riding Mountain National Park",
+      "url": "https://parks.canada.ca/pn-np/mb/riding/activ/camping",
+      "offers": [
+        "Wasagaming",
+        "Backcountry Camping"
+      ],
+      "day": "2027-02-02",
+      "clock": "8 am MBT",
+      "queue": false
+    },
+    {
+      "region": "Saskatchewan",
+      "park": "Grasslands National Park",
+      "url": "https://parks.canada.ca/pn-np/sk/grasslands/activ/camping",
+      "offers": [
+        "Frenchman Valley",
+        "West Block Backcountry Camping",
+        "East Block Backcountry Camping",
+        "Rock Creek"
+      ],
+      "day": "2027-01-29",
+      "clock": "8 am CT",
+      "queue": false
+    },
+    {
+      "region": "Saskatchewan",
+      "park": "Prince Albert National Park",
+      "url": "https://parks.canada.ca/pn-np/sk/princealbert/activ/camping",
+      "offers": [
+        "Beaver Glen"
+      ],
+      "day": "2027-01-29",
+      "clock": "8 am CT",
+      "queue": false
+    },
+    {
+      "region": "Saskatchewan",
+      "park": "Prince Albert National Park",
+      "url": "https://parks.canada.ca/pn-np/sk/princealbert/activ/camping",
+      "offers": [
+        "Red Deer"
+      ],
+      "day": "",
+      "clock": "",
+      "queue": false
+    },
+    {
+      "region": "Alberta",
+      "park": "Banff National Park",
+      "url": "https://parks.canada.ca/pn-np/ab/banff/activ/camping",
+      "offers": [
+        "Tunnel Mountain Trailer Court",
+        "Tunnel Mountain Village 1",
+        "Tunnel Mountain Village 2",
+        "Two Jack Lakeside",
+        "Two Jack Main",
+        "Johnston Canyon",
+        "Castle Montain",
+        "Protection Mountain",
+        "Lake Louise Hard-sided Equipment Only",
+        "Lake Louise Soft-sided Tents/Trailers",
+        "Mosquito Creek",
+        "Rampart Creek",
+        "Silverhorn Creek",
+        "Waterfowl Lakes"
+      ],
+      "day": "2027-01-22",
+      "clock": "8 am ABT",
+      "queue": true
+    },
+    {
+      "region": "Alberta",
+      "park": "Banff National Park",
+      "url": "https://parks.canada.ca/pn-np/ab/banff/activ/edu/interp/guidee-conservation-guided",
+      "offers": [
+        "Consolation Lakes Guided Hike"
+      ],
+      "day": "2027-01-19",
+      "clock": "8 am ABT",
+      "queue": true
+    },
+    {
+      "region": "Alberta",
+      "park": "Banff National Park",
+      "url": "https://parks.canada.ca/pn-np/ab/banff/activ/arrierepays-backcountry",
+      "offers": [
+        "Backcountry camping (Banff, Kootenay, and Yoho national parks)"
+      ],
+      "day": "2027-01-25",
+      "clock": "8 am ABT",
+      "queue": true
+    },
+    {
+      "region": "Alberta",
+      "park": "Banff National Park",
+      "url": "https://parks.canada.ca/pn-np/ab/banff/visit/parkbus/louise",
+      "offers": [
+        "Shuttle to Moraine Lake and Lake Louise lakeshore"
+      ],
+      "day": "2027-04-15",
+      "clock": "8 am ABT",
+      "queue": true
+    },
+    {
+      "region": "Alberta",
+      "park": "Elk Island National Park",
+      "url": "https://parks.canada.ca/pn-np/ab/elkisland/activ/camping",
+      "offers": [
+        "Astotin Lake",
+        "Oster Lake Backcountry"
+      ],
+      "day": "2027-01-20",
+      "clock": "8 am ABT",
+      "queue": true
+    },
+    {
+      "region": "Alberta",
+      "park": "Jasper National Park",
+      "url": "https://parks.canada.ca/pn-np/ab/jasper/activ/passez-stay",
+      "offers": [
+        "Whistlers",
+        "Miette",
+        "Wapiti",
+        "Overflow",
+        "Snaring",
+        "Kerkeslin",
+        "Honeymoon Lake",
+        "Jonas",
+        "Icefield Centre tent",
+        "Wilcox"
+      ],
+      "day": "2027-01-26",
+      "clock": "8 am ABT",
+      "queue": true
+    },
+    {
+      "region": "Alberta",
+      "park": "Jasper National Park",
+      "url": "https://parks.canada.ca/pn-np/ab/jasper/activ/passez-stay",
+      "offers": [
+        "Backcountry Camping"
+      ],
+      "day": "2027-01-27",
+      "clock": "8 am ABT",
+      "queue": true
+    },
+    {
+      "region": "Alberta",
+      "park": "Rocky Mountain House National Historic Site",
+      "url": "https://parks.canada.ca/lhn-nhs/ab/rockymountain/activ/camping",
+      "offers": [
+        "Heritage Camping",
+        "Rocky Mountain House Campground",
+        "Dream Catcher Workshop",
+        "Satchel making Workshop"
+      ],
+      "day": "2027-01-20",
+      "clock": "8 am ABT",
+      "queue": true
+    },
+    {
+      "region": "Alberta",
+      "park": "Waterton Lakes National Park",
+      "url": "https://parks.canada.ca/pn-np/ab/waterton/visit/loger-stay",
+      "offers": [
+        "Townsite",
+        "Backcountry camping"
+      ],
+      "day": "2027-01-20",
+      "clock": "8 am ABT",
+      "queue": true
+    },
+    {
+      "region": "Alberta",
+      "park": "Wood Buffalo National Park",
+      "url": "https://parks.canada.ca/pn-np/nt/woodbuffalo/activ/camp",
+      "offers": [
+        "Pine Lake"
+      ],
+      "day": "2027-01-20",
+      "clock": "8 am ABT",
+      "queue": true
+    },
+    {
+      "region": "British Columbia",
+      "park": "Chilkoot Trail National Historic Site",
+      "url": "https://parks.canada.ca/lhn-nhs/yt/chilkoot/activ/camping",
+      "offers": [
+        "Backcountry camping"
+      ],
+      "day": "2027-01-13",
+      "clock": "8 am PCT",
+      "queue": false
+    },
+    {
+      "region": "British Columbia",
+      "park": "Glacier National Park",
+      "url": "https://parks.canada.ca/pn-np/bc/glacier/activ/passez-stay",
+      "offers": [
+        "Loop Brook",
+        "Illecillewaet",
+        "Backcountry camping"
+      ],
+      "day": "2027-01-13",
+      "clock": "8 am PCT",
+      "queue": false
+    },
+    {
+      "region": "British Columbia",
+      "park": "Gulf Islands National Park Reserve",
+      "url": "https://parks.canada.ca/pn-np/bc/gulf/activ/camping",
+      "offers": [
+        "SMONEĆTEN",
+        "Prior Centennial",
+        "Sidney Spit",
+        "Shingle Bay and Narvaez Bay backcountry campgrounds"
+      ],
+      "day": "2027-01-13",
+      "clock": "8 am PCT",
+      "queue": false
+    },
+    {
+      "region": "British Columbia",
+      "park": "Kootenay National Park",
+      "url": "https://parks.canada.ca/pn-np/bc/kootenay/activ/camping",
+      "offers": [
+        "Redstreak",
+        "Marble Canyon",
+        "McLeod Meadows",
+        "Burgess Shale - Stanley Glacier Guided Hike"
+      ],
+      "day": "2027-01-19",
+      "clock": "8 am MT",
+      "queue": true
+    },
+    {
+      "region": "British Columbia",
+      "park": "Kootenay National Park",
+      "url": "https://parks.canada.ca/pn-np/bc/kootenay/activ/arrierepays-backcountry",
+      "offers": [
+        "Backcountry camping (Banff, Kootenay, and Yoho national parks)"
+      ],
+      "day": "2027-01-25",
+      "clock": "8 am MT",
+      "queue": true
+    },
+    {
+      "region": "British Columbia",
+      "park": "Mount Revelstoke National Park",
+      "url": "https://parks.canada.ca/pn-np/bc/revelstoke/activ/passez-stay",
+      "offers": [
+        "Snowforest",
+        "Backcountry camping"
+      ],
+      "day": "2027-01-13",
+      "clock": "8 am PCT",
+      "queue": false
+    },
+    {
+      "region": "British Columbia",
+      "park": "Pacific Rim National Park Reserve",
+      "url": "https://parks.canada.ca/pn-np/bc/pacificrim/activ/camping",
+      "offers": [
+        "Green Point",
+        "Keeha Beach",
+        "Broken Group Islands Backcountry"
+      ],
+      "day": "2027-01-15",
+      "clock": "8 am PCT",
+      "queue": true
+    },
+    {
+      "region": "British Columbia",
+      "park": "Pacific Rim National Park Reserve",
+      "url": "https://parks.canada.ca/pn-np/bc/pacificrim/activ/camping",
+      "offers": [
+        "West Coast Trail"
+      ],
+      "day": "2027-01-18",
+      "clock": "8 am PCT",
+      "queue": true
+    },
+    {
+      "region": "British Columbia",
+      "park": "Yoho National Park",
+      "url": "https://parks.canada.ca/pn-np/bc/yoho/visit/loger-stay",
+      "offers": [
+        "Kicking Horse",
+        "Monarch",
+        "Burgess Shale - Mt. Stephen and Walcott Quarry Guided Hikes"
+      ],
+      "day": "2027-01-19",
+      "clock": "8 am MT",
+      "queue": true
+    },
+    {
+      "region": "British Columbia",
+      "park": "Yoho National Park",
+      "url": "https://parks.canada.ca/pn-np/bc/yoho/visit/loger-stay",
+      "offers": [
+        "Backcountry camping (Banff, Kootenay, and Yoho national parks)",
+        "Takakkaw Falls"
+      ],
+      "day": "2027-01-25",
+      "clock": "8 am MT",
+      "queue": true
+    },
+    {
+      "region": "British Columbia",
+      "park": "Yoho National Park",
+      "url": "https://parks.canada.ca/pn-np/bc/yoho/visit/loger-stay",
+      "offers": [
+        "Lake O'Hara Camping"
+      ],
+      "day": "2027-01-21",
+      "clock": "8 am MT",
+      "queue": true
+    },
+    {
+      "region": "Northwest Territories",
+      "park": "Wood Buffalo National Park",
+      "url": "https://parks.canada.ca/pn-np/nt/woodbuffalo/activ/camp",
+      "offers": [
+        "Pine Lake"
+      ],
+      "day": "2027-01-20",
+      "clock": "8 am NTT",
+      "queue": true
+    },
+    {
+      "region": "Yukon",
+      "park": "Kluane National Park and Reserve",
+      "url": "https://parks.canada.ca/pn-np/yt/kluane/activ/camping",
+      "offers": [
+        "Kathleen Lake"
+      ],
+      "day": "2027-01-13",
+      "clock": "8 am YT",
+      "queue": false
+    }
+  ]
+}

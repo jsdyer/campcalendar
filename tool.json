@@ -1,7 +1,7 @@
 {
   "id": "campcalendar",
   "title": "Camp Calendar",
-  "description": "Explore booking seasons at Nova Scotia provincial parks by arrival month and equipment, or compare how far ahead campers reserved at two parks.",
+  "description": "Find Parks Canada reservation opening dates by campground, or compare how early tent and RV campers booked Nova Scotia provincial parks.",
   "category": "places",
   "tags": [
     "Nova Scotia",
@@ -9,7 +9,10 @@
     "camping",
     "reservations",
     "tent",
-    "RV"
+    "RV",
+    "Parks Canada",
+    "booking dates",
+    "national parks"
   ],
   "icon": "map",
   "url": "/campcalendar/",
@@ -18,7 +21,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Overnight reservations from Nova Scotia’s provincial parks show how far ahead campers booked their trips.",
+    "detail": "Nova Scotia reservation history refreshes monthly. The separate Parks Canada opening calendar uses a dated, manually reviewed seasonal schedule.",
     "cadence": "Monthly",
     "probes": [
       {

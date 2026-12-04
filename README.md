@@ -3,6 +3,8 @@
 [Open Camp Calendar](https://coolcode.ca/campcalendar/)
 
 <!-- coolcode:guide -->
+[Find Parks Canada reservation opening dates](https://coolcode.ca/campcalendar/booking-dates/) across all ten provinces, Yukon and the Northwest Territories. Filter by campground or activity, then save an all-day note with the published time. The separate historical comparison covers Nova Scotia provincial parks.
+
 Use the booking season mosaic in any park guide to see which arrival months were busiest and how far ahead campers booked. Select a month for its exact split, filter to RVs on Friday or Saturday, or give all months equal width to inspect the quieter ones. The percentile range covers the middle half of successful bookings.
 
 The Nova Scotia BurnSafe map and provincial park rules are linked beside the trip planner for checks on the day of the visit.
@@ -23,6 +25,10 @@ The [Rissers Beach booking season](https://coolcode.ca/campcalendar/parks/risser
 ## Data and updates
 
 [Nova Scotia provincial park reservations](https://data.novascotia.ca/datasets/4zt7-x443) supplies the underlying records. A monthly GitHub Action downloads the sources and validates the complete edition. The homepage reads the arrival years, count and retrieval date from [status metadata](https://coolcode.ca/campcalendar/data/status.json). The date records when the upstream data was read. Each archive retains its original coverage. When a refresh fails the previously published edition remains available.
+
+### Federal reservation openings
+
+The opening calendar uses a separately reviewed seasonal snapshot of the [Parks Canada schedule](https://parks.canada.ca/voyage-travel/reserve#dates). The monthly provincial workflow does not refresh it. Recheck before the launch season and after schedule changes. Run `python3 scripts/launches.py 2027` (replace the season when rolling over), review the diff against the official table, then run the tests and build. Check multi-date rows, time labels and draws manually. Red Deer is pending in the December 2026 edition. The Lake O’Hara day-use bus draw is excluded. Calendar files preserve the agency’s clock label without inferring UTC offsets. These are booking dates only and supply no historical lead times or vacancy estimates.
 
 ## Development
 
