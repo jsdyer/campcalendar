@@ -33,10 +33,26 @@ def main():
                 page.goto(f"http://127.0.0.1:{server.server_port}/campcalendar/")
                 page.locator("#result article").first.wait_for()
                 assert page.locator("#result article").count() == 2
+                # Hold July while the previous all-month comparison is visible.
+                pending = []
+                page.route("**/month-7.json", lambda route: pending.append(route))
                 page.get_by_label("Arrival month").select_option("7")
+                page.locator('#result[aria-busy="true"]').wait_for(state="attached")
+                assert page.locator("#result article").count() == 0
+                assert "Loading" in page.locator("#notice").inner_text()
                 page.get_by_label("Equipment").select_option("RV")
                 page.get_by_label("Arrival day").select_option("weekend")
+                assert pending
+                pending[0].continue_()
+                page.unroute("**/month-7.json")
                 page.locator(".barrow").first.wait_for()
+                assert "type=RV" in page.url and "day=weekend" in page.url and "month=7" in page.url
+                page.reload()
+                page.locator(".barrow").first.wait_for()
+                assert page.locator("#type").input_value() == "RV" and page.locator("#day").input_value() == "weekend"
+                expected = json.loads((ROOT/"dist/data/month-7.json").read_text())["Rissers Beach"]["RV/weekend"]
+                result = page.locator("#result article").first.inner_text()
+                assert f"{expected[0]:,} reservations" in result and f"{expected[2]} days" in result
                 assert "Rissers Beach" in page.locator("article").first.inner_text()
                 page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
                 page.set_viewport_size({"width": 390, "height": 844})

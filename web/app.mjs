@@ -20,17 +20,30 @@ function panel(park,month,s){
 }
 async function render(){
   const selected=++change,month=el("month").value;
+  el("result").replaceChildren();
+  el("result").setAttribute("aria-busy","true");
+  el("notice").textContent="Loading the selected arrival month…";
   try{
-    if(!cache.has(month))cache.set(month,read("month-"+month));
+    if(!cache.has(month))cache.set(month,read("month-"+month).catch(error=>{cache.delete(month);throw error;}));
     const cells=await cache.get(month);
     if(selected!==change)return;
     const type=el("type").value, day=el("day").value;
     el("result").replaceChildren(...["left","right"].map(id=>panel(el(id).value,month,summarize(cells,el(id).value,type,day))));
-    el("notice").textContent="Arrival years "+years+" · Percentages are calculated within each selection.";
+    const same=el("left").value===el("right").value;
+    el("notice").textContent=(same?"Both columns show the same park. Choose another park to compare. ":"")+"Arrival years "+years+" · Percentages are calculated within each selection. Copy the page address to share these filters.";
   }catch{
-    cache.delete(month);
     if(selected===change){el("result").replaceChildren();el("notice").textContent="Could not load this month. Choose another month or reload.";}
+  }finally{
+    if(selected===change)el("result").removeAttribute("aria-busy");
   }
+}
+function changeSelection(){
+  const url=new URL(location.href);
+  for(const [key,id] of [["park","left"],["compare","right"],["month","month"],["type","type"],["day","day"]]){
+    url.searchParams.set(key,el(id).value);
+  }
+  history.replaceState(null,"",url);
+  render();
 }
 let years="";
 try{
@@ -45,10 +58,10 @@ try{
    if(el("left").value===el("right").value)el("right").value=status.parks.find(p=>p!==el("left").value) || el("left").value;
  }
  const comparison = query.get("compare");
- if(status.parks.includes(comparison) && comparison !== el("left").value) el("right").value = comparison;
+ if(status.parks.includes(comparison)) el("right").value = comparison;
  for (const id of ["month","type","day"]) {
    const value = query.get(id);
    if ([...el(id).options].some(option => option.value === value)) el(id).value = value;
  }
- document.querySelector("form").addEventListener("change",render);await render();
+ document.querySelector("form").addEventListener("change",changeSelection);await render();
 }catch{el("notice").textContent="The reservation snapshot is unavailable. See Sources & method.";}
