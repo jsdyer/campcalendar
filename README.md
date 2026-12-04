@@ -30,6 +30,21 @@ The [Rissers Beach booking season](https://coolcode.ca/campcalendar/parks/risser
 
 The opening calendar uses a separately reviewed seasonal snapshot of the [Parks Canada schedule](https://parks.canada.ca/voyage-travel/reserve#dates). The monthly provincial workflow does not refresh it. Recheck before the launch season and after schedule changes. Run `python3 scripts/launches.py 2027` (replace the season when rolling over), review the diff against the official table, then run the tests and build. Check multi-date rows, time labels and draws manually. Red Deer is pending in the December 2026 edition. The Lake O’Hara day-use bus draw is excluded. Calendar files preserve the agency’s clock label without inferring UTC offsets. These are booking dates only and supply no historical lead times or vacancy estimates.
 
+## Sharing booking history
+
+A parks agency can contribute a single completed season for one or more parks. A public download or an existing report with an equivalent frequency table works. This example row is fictional.
+
+```csv
+province,park,arrival_year,arrival_month,equipment,arrival_group,lead_days,reservation_count
+ON,Example Park,2025,7,RV,FriSat,42,18
+```
+
+The row means 18 reservations for July Friday or Saturday arrivals made 42 days in advance. Count each ordinary overnight campsite reservation once. Calculate lead days from the original creation date to the arrival date using local calendar dates. Same-day bookings have zero lead days. Exclude negative intervals and describe any other exclusions. If equipment or arrival groups are unavailable, send one unsplit total per lead day and mark those dimensions as “all”. Equipment can distinguish tents and RVs. Arrival groups split Friday/Saturday from Sunday through Thursday.
+
+Please omit personal information, reservation identifiers and site numbers. Apply your usual disclosure controls and label suppressed cells so they stay distinct from zeros. Include the period, exclusions, handling of changes, cancellations and no-shows, and permission for public display and attribution. A histogram of exact days supports medians and quartiles. Broader bands can support a separate distribution if their edges are supplied.
+
+Annual visits, occupied nights and reservation launch totals cannot establish these intervals. Examples include [Ontario park visitation](https://data.ontario.ca/dataset/visitation-to-provincial-parks), [BC attendance reports](https://bcparks.ca/about/reports/) and [PEI occupancy](https://www.tourismpei.com/industry/research/tourism-indicator-dashboards/accommodation-occupancy).
+
 ## Development
 
 The browser interface lives in `web/`. Run `python3 scripts/refresh.py` to retrieve the source records. Run `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests`, and `python3 scripts/build.py` for a local build. Successful main builds deploy independently to GitHub Pages. Searches and comparisons stay in the browser.
