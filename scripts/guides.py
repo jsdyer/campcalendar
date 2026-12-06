@@ -89,7 +89,7 @@ def publish(stage, route, title, description, heading, lead, body, crumbs):
     page = f'''<!doctype html><html lang="en-CA" data-tool="campcalendar"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)} · Camp Calendar</title><meta name="description" content="{escape(description, quote=True)}">
-<link rel="canonical" href="{BASE + route}"><link rel="stylesheet" href="{root}style.css">
+<link rel="canonical" href="{BASE + route}"><link rel="icon" type="image/svg+xml" href="{root}favicon.svg"><link rel="stylesheet" href="{root}style.css">
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body>
 <header class="guidehead"><nav class="inner top" aria-label="Site">{link(root,"Camp Calendar")}{link("https://coolcode.ca/","CoolCode.ca")}</nav></header>
 <main class="inner guide"><nav aria-label="Breadcrumb" class="crumbs">{parents}</nav><h1>{escape(heading)}</h1>

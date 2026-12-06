@@ -56,3 +56,15 @@ footer.inner{border-top:1px solid var(--rule);padding-block:1rem}
 .season-table>div { overflow:auto }
 .guide .season-table table { min-width:32rem; font-size:.85rem }
 .season-source { margin-bottom:0!important }
+
+/* Campsite sign and compact booking controls. */
+:root{--ink:#123f38;--paper:#faf7ed;--rule:#abc1ad}
+header{border-bottom-color:#ffb261}
+.top{align-items:center;gap:.7rem;padding-block:.55rem}
+.top a:first-child{padding:.45rem 0 .45rem 3.1rem;background:url(favicon.svg) left center/2.6rem no-repeat}
+.hero{padding:clamp(1rem,2.6vw,2rem) 0;gap:1rem}
+.hero h1{font-size:clamp(2.4rem,5vw,4.2rem)}
+.hero p{margin-top:.45rem;font-size:1rem}
+.metric strong{color:#ffce70}
+select{min-height:44px}
+@media(max-width:650px){.hero{align-items:stretch;flex-direction:column}.metric{min-width:0;border:0;padding:0}.metric strong,.metric span{display:inline;margin-right:.3rem}.metric strong{font-size:1.55rem}.top{font-size:.9rem}}
