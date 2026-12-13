@@ -175,7 +175,7 @@ def build_guides(stage):
     parks = sorted(p for p,g in months[0].items() if g["all/all"][0] >= MIN_BOOKINGS)
     if not parks or len({slug(p) for p in parks}) != len(parks):
         raise ValueError("Missing guides or duplicate park URLs")
-    routes = ["parks/", "booking-dates/"]
+    routes = ["parks/", "booking-dates/", "weekends/"]
     cards = []
     index = {}
     for park in parks:

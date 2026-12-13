@@ -8,13 +8,14 @@ Find Parks Canada reservation opening dates across all ten provinces, Yukon and 
 Use the booking season mosaic in any park guide to see which arrival months were busiest and how far ahead campers booked. Select a month for its exact split, filter to RVs on Friday or Saturday, or give all months equal width to inspect the quieter ones. The percentile range covers the middle half of successful bookings.
 
 The Nova Scotia BurnSafe map and provincial park rules are linked beside the trip planner for checks on the day of the visit.
+Choose Long weekends for a year-by-year comparison. At Rissers Beach in 2024, the median booking lead for Labour Day weekend was 52 days, against 12 days on the two neighbouring weekends combined.
 <!-- /coolcode:guide -->
 
 ## Reading the records
 
 The importer streams the provincial reservation CSV. It includes ordinary campsites with a tent or RV, at least one booked night, a parseable arrival date and a creation date on or before arrival. It treats Friday and Saturday arrivals as weekend starts. The published snapshot groups reservations by park, arrival month, equipment and arrival-day group. Individual booking records and customer fields stay out of the browser dataset.
 
-Quantiles use the nearest-rank convention, so each displayed day is an observed lead time. The bar denominators are all qualifying records for each selected park. The tool cannot measure unfilled sites or unsuccessful searches. All covered years are pooled.
+Quantiles use the nearest-rank convention, so each displayed day is an observed lead time. The bar denominators are all qualifying records for each selected park. The tool cannot measure unfilled sites or unsuccessful searches. The main park comparison pools all covered years. The Long weekends tab separates them.
 
 [Browse the park and arrival-month guides](https://coolcode.ca/campcalendar/parks/). Each uses at least 100 recorded reservations in the saved edition. The source pools all covered years. The park directory and its sitemap rebuild from the validated snapshot. Each month guide opens the comparison with its park and month selected. Nova Scotia Parks publishes [current reservation dates and availability](https://parks.novascotia.ca/make-reservation).
 
@@ -56,3 +57,9 @@ Public GitHub repositories can have scheduled workflows disabled after 60 days o
 
 This is an interim mitigation, not a scheduling guarantee: GitHub does not document active-workflow renewal as a permanent exemption, and scheduled runs can be delayed or dropped. A scheduler on our own Linux server is the planned independent trigger. The guard does not collect data, create dummy commits, or change source/check timestamps; successful collection and published data freshness still need monitoring.
 <!-- /schedule-reliability -->
+
+## Long weekends
+
+[Try the Labour Day comparison](https://coolcode.ca/campcalendar/weekends/?park=Rissers+Beach&equipment=all&name=Labour+Day&year=2024). The [provincial reservation file](https://data.novascotia.ca/datasets/4zt7-x443) contains successful bookings. Compare dates people booked ahead of the Friday or Saturday before the first Monday of August (Natal Day) and September (Labour Day), year by year. The comparison uses Friday and Saturday exactly one week before and after those arrivals. It pools the two outside weekends before calculating nearest-rank percentiles. We suppress groups smaller than five, including the comparison if either neighbour falls short. Our combined view weights reservations equally. Season openings, school calendars and the mixture of parks can change the comparison. The calendar labels describe dates rather than entitlements.
+
+The existing monthly job regenerates `web/data/weekends.json` with the other monthly files during `python3 scripts/refresh.py`. Use `--csv FILE` for a local export. Only grouped counts and lead-time summaries reach the site. Search and comparisons happen locally. A share link preserves park, equipment, holiday and selected year.

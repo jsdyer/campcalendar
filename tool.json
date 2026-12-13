@@ -1,7 +1,7 @@
 {
   "id": "campcalendar",
   "title": "Camp Calendar",
-  "description": "Find Parks Canada reservation opening dates by campground, or compare how early tent and RV campers booked Nova Scotia provincial parks.",
+  "description": "Find Parks Canada booking dates and compare Nova Scotia campsite bookings by park, equipment and long weekend.",
   "category": "places",
   "tags": [
     "Nova Scotia",
@@ -12,7 +12,10 @@
     "RV",
     "Parks Canada",
     "booking dates",
-    "national parks"
+    "national parks",
+    "long weekends",
+    "Labour Day",
+    "Natal Day"
   ],
   "icon": "map",
   "url": "/campcalendar/",

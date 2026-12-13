@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-CA" data-tool="campcalendar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Long weekend campsite bookings in Nova Scotia · Camp Calendar</title>
+<meta name="description" content="Compare how far ahead Nova Scotia campers booked Labour Day or Natal Day with the weekends on either side.">
+<link rel="canonical" href="https://coolcode.ca/campcalendar/weekends/">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="./compare.css">
+<script type="module" src="./compare.mjs"></script>
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+<header>
+<nav class="inner top"><a href="../">Camp Calendar</a><a href="https://coolcode.ca/">CoolCode.ca</a></nav>
+<div class="inner hero"><div>
+<h1>Long weekends</h1>
+<p>Did campers book earlier? Compare Friday and Saturday arrivals at Nova Scotia provincial parks.</p>
+</div></div>
+</header>
+<main class="inner">
+<nav class="guide-entry" aria-label="Booking guides"><a href="../">Park comparisons</a><a href="./" aria-current="page">Long weekends</a><a href="../booking-dates/">Parks Canada opening dates</a></nav>
+<p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
+<form id="picker" aria-label="Long weekend filters">
+<label>Campground<select id="park"></select></label>
+<label>Long weekend<select id="name"></select></label>
+<label>Equipment<select id="equipment"><option value="all">Tents and RVs</option><option>Tent</option><option>RV</option></select></label>
+<label>Arrival year<select id="year"></select></label>
+</form>
+<p id="story" role="status">Loading booking histories…</p>
+<div id="plots" hidden>
+<div id="cards"></div>
+<p><a id="share">Link to this comparison</a> · <a href="#method">How the weekends were chosen</a></p>
+<h2>How did that change over time?</h2>
+<p id="measure">Median days between booking and arrival. Choose a year to see its weekends above.</p>
+<p class="key"><span id="long">Long weekend</span><span>Both adjacent weekends combined</span></p>
+<div id="series" role="group" aria-labelledby="measure"></div>
+</div>
+<section id="method">
+<h2>Reading the records</h2>
+<p>We use recorded reservations with at least one night. The target weekend starts on the Friday before the first Monday in September (Labour Day) or August (Natal Day). Observance can vary. We use Friday and Saturday arrivals for all three weekends.</p>
+<p>We pool the two nearby weekends before taking the median. A value of zero means a same-day booking. Groups below five stays are hidden. If either adjacent group is missing, we omit the combined comparison. Opening dates, weather, school schedules and which parks were open can affect these patterns. These records cannot reveal failed searches, occupancy or when a park sold out.</p>
+<p id="date"></p>
+<p><a href="https://data.novascotia.ca/datasets/4zt7-x443">Nova Scotia reservation data</a> · <a href="https://novascotia.ca/lae/employmentrights/holidaychart.asp">Nova Scotia holiday notes</a> · <a href="https://coolcode.ca/holidayclock/">Holiday Clock</a> · <a href="../data/weekends.json">Grouped results (JSON)</a></p>
+<p>All filters run in this browser. <a href="https://github.com/jsdyer/campcalendar">Source code and method</a></p>
+</section>
+</main></body></html>

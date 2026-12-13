@@ -127,6 +127,19 @@ def main():
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 offline.goto(base + 'booking-dates/')
                 assert offline.locator('#dates li:visible').count() >= 40
+                page.goto(base + 'weekends/?park=Rissers+Beach&equipment=all&name=Labour+Day&year=2024')
+                page.locator('#cards strong').first.wait_for()
+                assert '52 days' in page.inner_text('#cards')
+                assert '40 days earlier' in page.inner_text('#story')
+                page.select_option('#name','Natal Day')
+                page.select_option('#park','All parks')
+                page.locator('#series button').last.click()
+                assert 'year=2011' in page.url
+                page.reload()
+                page.locator('#series button').first.wait_for()
+                assert page.input_value('#name') == 'Natal Day'
+                assert page.input_value('#year') == '2011'
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: comparison filters, project subpath and mobile layout")

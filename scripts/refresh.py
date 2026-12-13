@@ -34,7 +34,7 @@ def parse_date(value):
     return date.fromisoformat(value[:10])
 
 
-def summarize(path):
+def summarize(path, weekends=None):
     cells = defaultdict(Counter)
     records = included = 0
     years, parks = set(), set()
@@ -52,6 +52,8 @@ def summarize(path):
             park = row["Park"].strip()
             if not park or days < 0 or nights < 1:
                 continue
+            if weekends is not None:
+                weekends.add(start, park, row['TentOrRV'], days)
             included += 1
             parks.add(park)
             years.add(start.year)
@@ -79,11 +81,17 @@ def main():
         if not args.csv:
             with urlopen(Request(SOURCE,headers={"User-Agent":"CoolCode CampCalendar/1.0"}),timeout=180) as response, path.open("wb") as out:
                 shutil.copyfileobj(response,out)
-        months, header = summarize(path)
+        from long_weekends import WeekendHistory
+        holiday_data = WeekendHistory()
+        months, header = summarize(path, holiday_data)
+        comparisons = holiday_data.records(metrics)
+        if len(comparisons) < 300:
+            raise ValueError("Incomplete long-weekend history")
         if header['sourceRows'] < 500000 or len(header['parks']) < 10:
             raise ValueError("Incomplete provincial export")
         header['retrieved']=datetime.now(timezone.utc).date().isoformat()
         dest=ROOT/"web/data"
+        (dest/"weekends.json").write_text(json.dumps(dict(retrieved=header["retrieved"],source=SOURCE,rows=comparisons),ensure_ascii=False,separators=(",",":"))+"\n")
         for m, rows in months.items():
             (dest/f"month-{m}.json").write_text(json.dumps(rows,ensure_ascii=False,separators=(',',':'))+'\n')
         (dest/"status.json").write_text(json.dumps(header,ensure_ascii=False,indent=2)+'\n')
