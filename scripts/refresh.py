@@ -11,7 +11,23 @@ from urllib.request import Request, urlopen
 import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = "https://data.novascotia.ca/api/views/4zt7-x443/rows.csv?accessType=DOWNLOAD"
+SOURCE = "https://data.novascotia.ca/api/v3/views/4zt7-x443/export.csv"
+COUNT_URL = "https://data.novascotia.ca/resource/4zt7-x443.json?$select=count(*)"
+
+
+def expected_rows(raw):
+    entry, = json.loads(raw)
+    n = str(entry["count"])
+    if not n.isascii() or not n.isdecimal() or int(n) <= 0:
+        raise ValueError("Invalid Nova Scotia source count")
+    return int(n)
+
+
+def require_complete(actual, expected):
+    if expected is not None and actual != expected:
+        raise ValueError(f"Nova Scotia CSV incomplete or changed. Expected {expected} rows, received {actual}.")
+
+
 
 
 def metrics(hist):
@@ -34,12 +50,14 @@ def parse_date(value):
     return date.fromisoformat(value[:10])
 
 
-def summarize(path, weekends=None):
+def summarize(path, weekends=None, expected=None):
     cells = defaultdict(Counter)
     records = included = 0
     years, parks = set(), set()
     with path.open(encoding="utf-8-sig", newline="") as stream:
-        for row in csv.DictReader(stream):
+        for row in csv.DictReader(stream, strict=True):
+            if None in row or None in row.values():
+                raise ValueError("Incomplete reservation row")
             records += 1
             if row["BookingCategory"] != "Campsite" or row["TentOrRV"] not in ("Tent", "RV"):
                 continue
@@ -58,6 +76,7 @@ def summarize(path, weekends=None):
             parks.add(park)
             years.add(start.year)
             cells[(start.month, park, row["TentOrRV"], "weekend" if start.weekday() in (4, 5) else "weekday")][days] += 1
+    require_complete(records, expected)
     if not included:
         raise ValueError("No usable overnight reservations")
     combined = defaultdict(Counter)
@@ -78,12 +97,15 @@ def main():
     args=parser.parse_args()
     with TemporaryDirectory() as temp:
         path=args.csv or Path(temp)/"source.csv"
+        expected = None
         if not args.csv:
+            with urlopen(Request(COUNT_URL, headers={"User-Agent":"CoolCode CampCalendar/1.0"}), timeout=60) as response:
+                expected = expected_rows(response.read())
             with urlopen(Request(SOURCE,headers={"User-Agent":"CoolCode CampCalendar/1.0"}),timeout=180) as response, path.open("wb") as out:
                 shutil.copyfileobj(response,out)
         from long_weekends import WeekendHistory
         holiday_data = WeekendHistory()
-        months, header = summarize(path, holiday_data)
+        months, header = summarize(path, holiday_data, expected)
         comparisons = holiday_data.records(metrics)
         if len(comparisons) < 300:
             raise ValueError("Incomplete long-weekend history")
