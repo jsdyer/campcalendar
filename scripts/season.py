@@ -11,6 +11,7 @@ def mosaic(stage_months, park, name, month, years, root):
     total = sum(groups["all/all"][0] for groups in data.values())
     selected = month or max(data, key=lambda m: (data[m]["all/all"][0], -m))
     options, columns, rows = [], [], []
+    prior = 0
     for m in range(1, 13):
         label = calendar.month_name[m]
         options.append(f'<option value="{m}"{" selected" if m == selected else ""}>{label}</option>')
@@ -24,8 +25,9 @@ def mosaic(stage_months, park, name, month, years, root):
         title = f"{label} · {count:,} reservations" if count else f"{label} · No matching records"
         # Every column has a readable destination even without JavaScript.
         columns.append(f'<a href="#season-row-{m}" class="season-month" title="{title}" aria-label="{title}" '
-                       f'data-month="{m}" style="width:{width:.7f}%"{" hidden" if not count else ""}>'
+                       f'data-month="{m}" style="width:{width:.7f}%;--share:{width:.7f}%;--start:{100 * prior / total:.7f}%"{" hidden" if not count else ""}>'
                        f'<span class="month-face">{segments}</span><span class="month-name">{calendar.month_abbr[m]}</span></a>')
+        prior += count
         amounts = ''.join(f'<td>{n:,}</td>' for n in scores) if count else '<td colspan="5">No matching records</td>'
         rows.append(f'<tr id="season-row-{m}"><th scope="row">{label}</th><td>{count:,}</td>{amounts}</tr>')
     legend = "".join(f'<span><i class="b{i}"></i>{text}</span>' for i,text in enumerate(BANDS))
@@ -40,10 +42,10 @@ def mosaic(stage_months, park, name, month, years, root):
 data-park="{escape(park)}" data-period="{month}" data-months="{available}">
 <div class="season-heading"><h2 id="season-heading">Booking season at {escape(name)}</h2><span>{years[0]}–{years[-1]} arrivals</span></div>
 <p id="season-how">Wider months had more reservations. Each colour shows how far before arrival campers booked.</p>
-<div class="season-legend" aria-label="Days booked ahead, from bottom to top">{legend}</div>
-<div class="season-plot" aria-label="Reservations by arrival month and days booked ahead">
+<div class="season-legend" role="group" aria-label="Days booked ahead, from bottom to top">{legend}</div>
+<div class="season-plot" role="group" aria-label="Reservations by arrival month and days booked ahead">
 <div class="season-scale" aria-hidden="true"><span>100%</span><span>50%</span><span>0%</span></div>
-<div class="season-columns">{"".join(columns)}</div></div>
+<div class="season-columns separate-months">{"".join(columns)}</div></div>
 <div class="season-controls" hidden>
 <div><label for="season-gear">Equipment</label><select id="season-gear"><option value="all">Tents and RVs</option><option>Tent</option><option>RV</option></select></div>
 <div><label for="season-day">Arrival day</label><select id="season-day"><option value="all">Any day</option><option value="weekend">Fri or Sat</option><option value="weekday">Sun–Thu</option></select></div>

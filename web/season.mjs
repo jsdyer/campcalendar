@@ -59,6 +59,17 @@ function syncLinks(label, updateUrl) {
   }
 }
 
+// Keep the mosaic proportional. Give small months separate, full-size labels
+// when there isn't enough room to tap the narrowest column comfortably.
+const plot = season.querySelector(".season-columns");
+function fitMonths() {
+  const width = plot.clientWidth;
+  const small = columns.some(c => !c.hidden && parseFloat(c.style.width) * width / 100 < 36);
+  plot.classList.toggle("separate-months", small);
+}
+if (typeof ResizeObserver !== "undefined") new ResizeObserver(fitMonths).observe(plot);
+else window.addEventListener("resize", fitMonths);
+
 function render(updateUrl = false) {
   const group = gear.value + "/" + day.value;
   const rows = columns.map(column => data[column.dataset.month]?.[group]);
@@ -67,12 +78,16 @@ function render(updateUrl = false) {
   season.querySelector("#season-how").textContent = equal
     ? "Each month has the same width. The height of each colour shows its share of that month’s bookings."
     : "Wider months had more reservations. Each colour shows how far before arrival campers booked.";
+  let prior = 0;
   columns.forEach((column, i) => {
     const stats = rows[i];
     const count = stats?.[0] ?? 0;
     const proportion = equal ? 1 / columns.length : total ? count / total : 0;
     column.hidden = proportion === 0;
     column.style.width = proportion * 100 + "%";
+    column.style.setProperty("--share", column.style.width);
+    column.style.setProperty("--start", prior * 100 + "%");
+    prior += proportion;
     column.classList.toggle("empty-month", !count);
     column.classList.toggle("is-selected", column.dataset.month === month.value);
     if (column.dataset.month === month.value) column.setAttribute("aria-current", "true");
@@ -96,6 +111,7 @@ function render(updateUrl = false) {
       empty.textContent = "No matching records";
     }
   });
+  fitMonths();
   const selected = rows[month.selectedIndex];
   const label = month.selectedOptions[0].text;
   syncLinks(label, updateUrl);

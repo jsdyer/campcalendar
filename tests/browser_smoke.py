@@ -106,6 +106,14 @@ def main():
                 july_column = season.locator("a[data-month='7']")
                 width = july_column.evaluate("column => parseFloat(column.style.width)")
                 assert abs(width / 100 - july["all/all"][0] / yearly) < 0.000001
+                for width_px in (320, 1280, 390):
+                    page.set_viewport_size({"width": width_px, "height": 844})
+                    page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
+                    plot_width = season.locator(".season-columns").bounding_box()["width"]
+                    face_width = july_column.locator(".month-face").bounding_box()["width"]
+                    assert abs(face_width - plot_width * width / 100) < 1
+                    assert season.locator(".season-month:visible").evaluate_all(
+                        "links => links.every(a => a.offsetWidth >= 24 && a.offsetHeight >= 24)")
                 height = july_column.locator(".b4").evaluate("band => parseFloat(band.style.height)")
                 assert abs(height / 100 - july["all/all"][-1] / july["all/all"][0]) < 0.000001
                 assert f"{july['all/all'][0]:,} reservations" in season.locator("#season-readout").inner_text()

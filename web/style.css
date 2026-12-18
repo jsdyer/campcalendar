@@ -44,6 +44,23 @@ footer.inner{border-top:1px solid var(--rule);padding-block:1rem}
 .season-month:focus-visible { z-index:1; outline:3px solid #222; outline-offset:2px }
 .month-name { display:block; height:1.45rem; text-align:center; background:#fffdf4; overflow:hidden; white-space:nowrap; font:550 .8rem/1.35rem system-ui,sans-serif }
 @container (max-width: 1.72rem) { .month-name { color:transparent } }
+/* If columns are too narrow, lay out their controls below the chart.
+   The coloured faces retain the precise widths and positions in the data. */
+.season-plot { --plot-height:clamp(8.5rem,23vw,13rem) }
+.season-scale { box-sizing:border-box; height:var(--plot-height); padding:0 }
+.separate-months {
+  position:relative; align-content:flex-start; flex-wrap:wrap; gap:.3rem;
+  padding-top:calc(var(--plot-height) + .45rem);
+  background:repeating-linear-gradient(135deg,#fcfaf0 0 4px,#e9e7d8 4px 6px) no-repeat 0 0 / 100% var(--plot-height)
+}
+.separate-months .season-month { flex:1 0 2.7rem; position:static; container-type:normal }
+.separate-months .month-face { position:absolute; top:0; left:var(--start); width:var(--share) }
+.separate-months .month-name {
+  height:auto; padding:.5rem .05rem; border:1px solid #80988e; border-radius:.3rem;
+  background:#fffdf5; font-weight:600; line-height:1.2rem; color:#123f38
+}
+.separate-months .is-selected .month-name { background:#123f38; color:#fffdf5; border-color:#123f38 }
+.separate-months :is(.is-selected,:hover,:focus-visible) .month-face { outline:2px solid #123f38; outline-offset:-2px }
 .season-controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(7.3rem,100%),1fr)); gap:.5rem .75rem; margin-top:.9rem }
 .season-controls label { font-size:.86rem }
 .season-controls select { padding:.4rem; margin-top:.15rem }
