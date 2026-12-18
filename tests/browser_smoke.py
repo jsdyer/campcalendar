@@ -162,6 +162,21 @@ def main():
                 offline.locator(".season-table summary").click()
                 assert f"{july['all/all'][-1]:,}" in offline.locator("#season-row-7").inner_text()
                 assert offline.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                # The shared stylesheet must respect hidden before the calendar's
+                # stylesheet arrives. Otherwise early searches can be reset on load.
+                delayed = []
+                page.route("**/booking-dates/dates.css", lambda route: delayed.append(route))
+                page.goto(base + "booking-dates/", wait_until="commit")
+                page.wait_for_selector("#dates li", state="attached")
+                assert page.locator("#launch-filters").is_hidden()
+                assert delayed
+                delayed[0].continue_()
+                page.unroute("**/booking-dates/dates.css")
+                page.locator("#launch-filters").wait_for()
+                page.select_option("#launch-filters [name=region]", "Nova Scotia")
+                page.fill("#launch-filters [name=q]", "Keji")
+                assert page.locator("#dates li:visible").count() == 1
+                assert "Kejimkujik" in page.inner_text("#dates li:visible")
                 page.goto(base)
                 page.locator('a[href="./booking-dates/"]').click()
                 page.locator('[name=q]').fill('petit gaspe')
