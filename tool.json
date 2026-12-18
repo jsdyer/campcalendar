@@ -1,7 +1,7 @@
 {
   "id": "campcalendar",
   "title": "Camp Calendar",
-  "description": "Find Parks Canada booking dates and compare Nova Scotia campsite bookings by park, equipment and long weekend.",
+  "description": "Compare Nova Scotia campsite bookings by park, year, equipment and long weekend. Find Parks Canada booking dates.",
   "category": "places",
   "tags": [
     "Nova Scotia",
@@ -15,7 +15,10 @@
     "national parks",
     "long weekends",
     "Labour Day",
-    "Natal Day"
+    "Natal Day",
+    "booking lead time",
+    "Rissers Beach",
+    "Graves Island"
   ],
   "icon": "map",
   "url": "/campcalendar/",

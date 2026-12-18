@@ -3,9 +3,11 @@
 [Open Camp Calendar](https://coolcode.ca/campcalendar/)
 
 <!-- coolcode:guide -->
+Choose the July RV example to compare Rissers Beach and Graves Island. For Friday or Saturday arrivals in 2011–2024, the median booking leads were 97 and 53 days. Choose Compare years to see how much that changed. In 2024 alone the two medians were 93 and 92 days. Save a chart, copy the link or print the comparison.
+
 Find Parks Canada reservation opening dates across all ten provinces, Yukon and the Northwest Territories. Filter by campground or activity, then save an all-day note with the published time. The separate historical comparison covers Nova Scotia provincial parks.
 
-Use the booking season mosaic in any park guide to see which arrival months were busiest and how far ahead campers booked. Select a month for its exact split, filter to RVs on Friday or Saturday, or give all months equal width to inspect the quieter ones. The percentile range covers the middle half of successful bookings.
+Use the booking season mosaic in any park guide to see which arrival months were busiest and how far ahead campers booked. Select a month for its exact split, filter to RVs on Friday or Saturday, or give all months equal width to inspect the quieter ones. The range between the two quartiles covers the middle half of recorded bookings. The return link preserves the comparison park and your selections.
 
 The Nova Scotia BurnSafe map and provincial park rules are linked beside the trip planner for checks on the day of the visit.
 Choose Long weekends for a year-by-year comparison. At Rissers Beach in 2024, the median booking lead for Labour Day weekend was 52 days, against 12 days on the two neighbouring weekends combined.
@@ -15,7 +17,15 @@ Choose Long weekends for a year-by-year comparison. At Rissers Beach in 2024, th
 
 The importer streams the provincial reservation CSV. It includes ordinary campsites with a tent or RV, at least one booked night, a parseable arrival date and a creation date on or before arrival. It treats Friday and Saturday arrivals as weekend starts. The published snapshot groups reservations by park, arrival month, equipment and arrival-day group. Individual booking records and customer fields stay out of the browser dataset.
 
-Quantiles use the nearest-rank convention, so each displayed day is an observed lead time. The bar denominators are all qualifying records for each selected park. The tool cannot measure unfilled sites or unsuccessful searches. The main park comparison pools all covered years. The Long weekends tab separates them.
+Quantiles use the nearest-rank convention, so each displayed day is an observed lead time. The bar denominators are all qualifying records for each selected park. The tool cannot measure unfilled sites or unsuccessful searches. The main comparison pools individual reservations across the covered years. The annual table groups the same selection by arrival year and shows the median and count. In each `years-<month>.json` a missing year means there are no matching reservations. A null marks one to four reservations with both statistics withheld. A median of zero means same-day booking. Month zero pools all months.
+
+### Equipment classification corrected on 18 December 2026
+
+The province supplies both `Equipment` and `TentOrRV`. The [official breakdown by year](https://data.novascotia.ca/resource/4zt7-x443.json?%24select=arrivalyear%2Ctentorrv%2Ccount%28%2A%29+as+reservations&%24where=bookingtype%3D%27Campsite%27+AND+equipment%3D%272+or+more+Tents%27+AND+bookingstartdate%3E%3Dcreatedate+AND+night+%3E%3D+1&%24group=arrivalyear%2Ctentorrv&%24order=arrivalyear) shows that 50,081 qualifying bookings described as two or more tents during 2011–2023 carry an RV flag. In 2024 all 5,703 qualifying multi-tent bookings carry a tent flag. To use the same rule for every year we group both single and multiple tents as tents and count only the four RV size descriptions as RVs. This changes equipment-specific figures, including the July RV example.
+
+Of 523,822 source records, 16,236 were outside the campsite category, 658 had a creation date after arrival and one otherwise qualifying record had unclassified equipment. The remaining 506,927 reservations split into 259,893 tents and 247,034 RVs across 20 parks. The [edition totals](https://coolcode.ca/campcalendar/data/status.json) and the grouped downloads let readers check these counts without sharing the reservation file.
+
+Contains information licensed under the [Open Government Licence – Nova Scotia](https://support.novascotia.ca/services/open-data-portal-licence).
 
 [Browse the park and arrival-month guides](https://coolcode.ca/campcalendar/parks/). Each uses at least 100 recorded reservations in the saved edition. The source pools all covered years. The park directory and its sitemap rebuild from the validated snapshot. Each month guide opens the comparison with its park and month selected. Nova Scotia Parks publishes [current reservation dates and availability](https://parks.novascotia.ca/make-reservation).
 
@@ -29,7 +39,7 @@ The [Rissers Beach booking season](https://coolcode.ca/campcalendar/parks/risser
 
 ### [Federal reservation openings](https://coolcode.ca/campcalendar/booking-dates/)
 
-The opening calendar uses a separately reviewed seasonal snapshot of the [Parks Canada schedule](https://parks.canada.ca/voyage-travel/reserve#dates). The monthly provincial workflow does not refresh it. Recheck before the launch season and after schedule changes. Run `python3 scripts/launches.py 2027` (replace the season when rolling over), review the diff against the official table, then run the tests and build. Check multi-date rows, time labels and draws manually. Red Deer is pending in the December 2026 edition. The Lake O’Hara day-use bus draw is excluded. Calendar files preserve the agency’s clock label without inferring UTC offsets. These are booking dates only and supply no historical lead times or vacancy estimates.
+The opening calendar uses a separately reviewed seasonal snapshot of the [Parks Canada schedule](https://parks.canada.ca/voyage-travel/reserve#dates). The monthly provincial workflow does not refresh it. Recheck before the launch season and after schedule changes. Run `python3 scripts/launches.py 2027` (replace the season when rolling over), review the diff against the official table, then run the tests and build. Check multi-date rows, time labels and draws manually. The 18 December 2026 check found 47 dated entries and one pending opening at Red Deer. Five entries use the agency’s MDT/ABT label. The Lake O’Hara day-use bus draw is excluded. Calendar files preserve the agency’s clock label without inferring UTC offsets. These are booking dates only and supply no historical lead times or vacancy estimates.
 
 ## Sharing booking history
 

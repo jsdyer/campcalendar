@@ -3,6 +3,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import json
+import struct
 import shutil
 import os
 import tempfile
@@ -59,6 +60,44 @@ def main():
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
                 base = f"http://127.0.0.1:{server.server_port}/campcalendar/"
+                page.set_viewport_size({"width": 320, "height": 720})
+                page.click("#weekend")
+                page.wait_for_selector("#latest:not(:empty)")
+                if "2011–2024" in page.inner_text("#scope"):
+                    assert page.locator("#result .large").all_inner_texts() == ["97 days", "53 days"]
+                    assert "44 days earlier at Rissers Beach" in page.inner_text("#gap")
+                    assert page.locator("#result article .barrow:last-child .amount").all_text_contents() == ["1,449", "1,077"]
+                page.locator("#jump").press("Enter")
+                page.reload()
+                row = page.locator("#annual tbody tr").filter(has_text="2024")
+                row.wait_for()
+                assert row.locator("td b").all_inner_texts() == ["93 days", "92 days"]
+                assert row.locator("td span").all_inner_texts() == ["109 stays", "165 stays"]
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                with page.expect_download() as chart:
+                    page.click("#image")
+                png = chart.value.path().read_bytes()
+                assert png[1:4] == b"PNG" and struct.unpack(">II", png[16:24]) == (1920, 1200)
+                page.click("#weekday")
+                page.wait_for_selector("#weekday[aria-pressed=true]")
+                if "2011–2024" in page.inner_text("#scope"):
+                    assert page.locator("#result .large").all_inner_texts() == ["76 days", "20 days"]
+                page.select_option("#right", "Rissers Beach")
+                assert "Same park" in page.inner_text("#gap") and page.locator("#image").is_hidden()
+                page.click("#reset")
+                page.wait_for_selector("#result article")
+                assert page.input_value("#month") == "0" and page.input_value("#type") == "all"
+                page.route("**/month-5.json", lambda route: route.abort(), times=1)
+                page.select_option("#month", "5")
+                page.wait_for_selector("#notice button")
+                assert page.locator("#image").is_hidden() and not page.locator("#result article").count()
+                page.route("**/years-5.json", lambda route: route.abort(), times=1)
+                page.click("#notice button")
+                page.wait_for_selector("#annual-content button")
+                assert page.locator("#result article").count() == 2
+                page.click("#annual-content button")
+                page.wait_for_selector("#annual-content table")
+                page.set_viewport_size({"width": 390, "height": 844})
                 page.goto(base + "parks/rissers-beach/july/")
                 july = json.loads((ROOT / "dist/data/month-7.json").read_text())["Rissers Beach"]
                 august = json.loads((ROOT / "dist/data/month-8.json").read_text())["Rissers Beach"]["RV/weekend"]
@@ -90,9 +129,15 @@ def main():
                 page.get_by_role("link", name="Compare this selection with another park").click()
                 page.locator("#result article").first.wait_for()
                 assert page.locator("#left").input_value() == "Rissers Beach"
-                assert page.locator("#month").input_value() == "7"
+                assert page.input_value("#month") == "8"
+                assert page.input_value("#type") == "RV" and page.input_value("#day") == "weekend"
                 page.locator("#result article").first.get_by_role("link",name="Read the park booking guide").click()
-                assert page.url == base + "parks/rissers-beach/july/"
+                assert page.url.startswith(base + "parks/rissers-beach/august/?")
+                assert page.input_value("#season-gear") == "RV" and page.input_value("#season-day") == "weekend"
+                assert page.input_value("#season-month") == "8" and "compare=Graves+Island" in page.url
+                page.locator("#season-compare").press("Enter")
+                page.wait_for_selector("#result article")
+                assert page.input_value("#right") == "Graves Island" and page.input_value("#month") == "8"
                 page.goto(base + "?park=Graves+Island&compare=Rissers+Beach&month=7&type=RV&day=weekend")
                 page.locator("#result article").first.wait_for()
                 for key, value in {"left":"Graves Island", "right":"Rissers Beach", "month":"7", "type":"RV", "day":"weekend"}.items():

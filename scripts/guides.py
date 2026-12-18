@@ -4,12 +4,14 @@ import json
 import re
 import unicodedata
 from html import escape
+from history_checks import validate_history
 from season import mosaic
 from urllib.parse import urlencode
 from xml.etree import ElementTree as ET
 
 BASE = "https://coolcode.ca/campcalendar/"
 SOURCE = "https://data.novascotia.ca/datasets/4zt7-x443"
+LICENCE = "https://support.novascotia.ca/services/open-data-portal-licence"
 BOOKING = "https://parks.novascotia.ca/make-reservation"
 MIN_BOOKINGS = 100
 NAMES = {"Caribou Munroes": "Caribou-Munroes Island"}
@@ -62,6 +64,8 @@ def read_data(stage):
         total = sum(cells[park]["all/all"][0] for m, cells in months.items() if m and park in cells)
         if rows["all/all"][0] != total:
             raise ValueError(f"Monthly totals do not match for {park}")
+    annual = {m: json.loads((folder / f"years-{m}.json").read_text()) for m in months}
+    validate_history(status, months, annual)
     return status, months
 
 
@@ -104,7 +108,13 @@ def sources(status):
 <p>Camp Calendar counts tent and RV campsite reservations of at least one night with valid booking and arrival dates.
 The provincial edition covers {status["years"][0]}–{status["years"][-1]}. Counts pool the available arrivals across those years.
 The archive records successful bookings. Availability, failed searches and sell-out dates are outside its scope.</p>
-<p>Source checked <time datetime="{escape(status["retrieved"])}">{escape(status["retrieved"])}</time> · {link(SOURCE, "Nova Scotia reservation dataset")}</p></section>'''
+<p>Equipment follows the province’s detailed <code>Equipment</code> field. The tent group includes “Single Tent” and “2 or more Tents”.
+Only the four RV length groups count as RVs. The broader <code>TentOrRV</code> field sometimes classified multiple tents as RVs.</p>
+<p>Days ahead count calendar days from booking to arrival. Zero means a same-day booking.
+The median is the first lead time where at least half of the bookings have that lead time or less.
+The middle half runs from the 25th to the 75th percentile.</p>
+<p>Source checked <time datetime="{escape(status["retrieved"])}">{escape(status["retrieved"])}</time> · {link(SOURCE, "Nova Scotia reservation dataset")}</p>
+<p>Contains information licensed under the {link(LICENCE, "Open Government Licence – Nova Scotia")}</p></section>'''
 
 
 def park_page(stage, status, months, park, m, eligible):
@@ -121,13 +131,13 @@ def park_page(stage, status, months, park, m, eligible):
     span = f'{status["years"][0]}–{status["years"][-1]}'
     description = (f"Campers at {park_name} booked a median of {median} days ahead for {period} in the {span} "
                    f"archive of Nova Scotia campsite reservations. See the monthly booking mosaic by equipment and arrival day.")
-    lead = (f'The median reservation was made <strong>{days(median)}</strong> across <strong>{count:,}</strong> '
-            f'{"recorded " + MONTH[m] if m else "recorded"} arrivals in the {span} provincial archive.')
+    lead = (f'Across all tent and RV bookings and all arrival days, the median was <strong>{days(median)}</strong>. '
+            f'This covers <strong>{count:,}</strong> {MONTH[m] + " " if m else ""}arrivals in the {span} provincial archive.')
     query = urlencode({"park": park, "month": str(m)})
     body = (f'<p>The middle half of bookings fell between {lower} and {upper} days before arrival. '
             f'{sum(stats[4:6]):,} ({sum(stats[4:6])/count:.0%}) were made within a week of arrival, including same-day bookings.</p>'
             f'<div class="guide-actions">{link(root + "?" + query, "Compare this selection with another park","action")}'
-            f'{link(BOOKING, "Check current booking dates and availability")}</div>')
+            f'{link(BOOKING, "Check current booking dates and availability at Nova Scotia Parks")}</div>')
     body += mosaic(months, park, park_name, m, status["years"], root)
     rows = []
     groups = months[m][park]
@@ -135,7 +145,10 @@ def park_page(stage, status, months, park, m, eligible):
         row = groups.get(key)
         if row:
             rows.append([label_text, f"{row[0]:,}", str(row[2]), f"{row[1]}–{row[3]}"])
-    body += f'<section><h2>Equipment and arrival-day comparisons</h2><p>Use the row that matches your trip. Each booking contributes to an equipment group and an arrival-day group.</p>{table(["Booking group","Bookings","Median days ahead","Middle half (days)"], rows)}</section>'
+    body += (f'<section><h2>Equipment and arrival-day comparisons</h2>'
+             f'<p>These tables cover <strong>{period}</strong> with all equipment and arrival days included. '
+             f'The chart filters above leave these figures unchanged. Each booking appears in one equipment row and one arrival-day row.</p>'
+             f'{table(["Booking group","Bookings","Median days ahead","Middle half (days)"], rows)}</section>')
     if m:
         weekend, midweek = groups.get("all/weekend"), groups.get("all/weekday")
         if weekend and midweek and min(weekend[0], midweek[0]) >= MIN_BOOKINGS:

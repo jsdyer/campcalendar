@@ -34,7 +34,10 @@ def mosaic(stage_months, park, name, month, years, root):
               f'{current[2]} {"day" if current[2] == 1 else "days"} ahead at the median')
     headings = "".join(f'<th scope="col">{text}</th>' for text in ("Arrival month","Bookings",*BANDS))
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    return f'''<section id="booking-season" class="booking-season" aria-labelledby="season-heading">
+    parks = json.dumps(sorted(stage_months[0]), ensure_ascii=False).replace("<", "\\u003c")
+    available = ",".join(str(m) for m in stage_months if m)
+    return f'''<section id="booking-season" class="booking-season" aria-labelledby="season-heading"
+data-park="{escape(park)}" data-period="{month}" data-months="{available}">
 <div class="season-heading"><h2 id="season-heading">Booking season at {escape(name)}</h2><span>{years[0]}–{years[-1]} arrivals</span></div>
 <p id="season-how">Wider months had more reservations. Each colour shows how far before arrival campers booked.</p>
 <div class="season-legend" aria-label="Days booked ahead, from bottom to top">{legend}</div>
@@ -48,8 +51,10 @@ def mosaic(stage_months, park, name, month, years, root):
 <div><label for="season-month">Inspect month</label><select id="season-month">{"".join(options)}</select></div></div>
 <h3 id="season-readout" aria-live="polite">{detail}</h3>
 <ul class="season-breakdown">{"".join(f'<li><span>{band}</span><strong>{current[4+i]/current[0]:.1%}</strong></li>' for i,band in enumerate(BANDS))}</ul>
+<p id="season-return" hidden><a id="season-compare" href="{root}"></a><span id="season-unavailable" hidden></span></p>
 <details class="season-table"><summary>Monthly counts for each booking window</summary><div tabindex="0" role="region" aria-label="Monthly reservation counts, scroll horizontally if needed">
 <table><thead><tr>{headings}</tr></thead><tbody>{"".join(rows)}</tbody></table></div></details>
 <p class="season-source">Successful bookings in the <a href="https://data.novascotia.ca/datasets/4zt7-x443">Nova Scotia reservation archive</a>, pooled across the displayed years. Empty months have no matching records. The archive cannot show when sites sold out.</p>
 <script id="season-data" type="application/json">{payload}</script>
+<script id="season-parks" type="application/json">{parks}</script>
 <script type="module" src="{root}season.mjs"></script></section>'''

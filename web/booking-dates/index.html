@@ -16,24 +16,25 @@
 <nav class="inner top"><a href="../">← Camp Calendar</a><a href="https://coolcode.ca/">CoolCode.ca</a></nav>
 <div class="inner hero"><div>
 <h1>When can I book?</h1>
-<p>Parks Canada · {{SEASON}} season</p>
-<p>Find your campground, hike or shuttle. One park can have several opening dates.</p>
+<p>Parks Canada · {{SEASON}} season. Check the exact campground, hike or shuttle. A park can have several dates.</p>
 </div></div>
 </header>
 <main class="inner"><nav class="guide-entry"><a href="../">Park comparisons</a><a href="../weekends/">Long weekends · Nova Scotia</a></nav>
-<p><strong>Checked {{CHECKED}}.</strong> Confirm changes and availability on the <a href="{{SOURCE}}#dates">official schedule</a> · <a href="https://reservation.pc.gc.ca/">Book with Parks Canada ↗</a></p>
-<form hidden>
+<p class="context"><strong>Checked {{CHECKED}}.</strong> Confirm changes and availability on the <a href="{{SOURCE}}#dates">official schedule</a> · <a href="https://reservation.pc.gc.ca/">Book with Parks Canada ↗</a></p>
+<p class="context">Looking for Rissers Beach or Graves Island? See <a href="https://parks.novascotia.ca/make-reservation">Nova Scotia provincial park openings</a>.</p>
+<form id="launch-filters" aria-label="Filter Parks Canada listings" hidden>
 <label>Park, campground or activity
-<input name="q" type="search" placeholder="Try Jasper, Green Point or backcountry"></label>
+<input name="q" type="search" autocomplete="off" placeholder="Try Keji, Petit-Gaspé or NS"></label>
 <label>Province or territory
 <select name="region"><option value="">All listed regions</option>{{REGIONS}}</select></label>
 <button type="reset">Show all</button>
 </form>
-<p>Times use the zone printed by Parks Canada. Each download saves an all-day calendar note with the opening time in its title. It won’t update automatically.</p>
-<p role="status"></p>
+<p class="notes">Save date downloads an all-day calendar note with the opening time as printed by Parks Canada. Times don’t convert to your zone and notes won’t update automatically.</p>
+<p id="launch-count" role="status"></p>
+<p class="context" id="draw">Lake O’Hara camping and the day-use bus have different procedures. See the <a href="{{SOURCE}}#BritishColumbia">separate bus draw</a>.</p>
 <ul id="dates">{{CARDS}}</ul>
-<footer><p>Dates mark the start of reservations. Campsite stays begin separately. Some places appear in two regions. The Lake O’Hara day-use bus has a separate draw on the official schedule.</p>
-<p>Looking for a provincial park? <a href="../">Compare Nova Scotia booking history</a> · <a href="https://parks.novascotia.ca/make-reservation">Nova Scotia Parks reservations</a></p>
+<footer><p>Dates mark the start of reservations. Campsite stays begin separately. Some places appear in two regions. Earlier dates appear last when filtering is available. The order uses the calendar date on your device.</p>
+<p>Looking for a provincial park? <a href="../">Compare Nova Scotia booking history</a></p>
 <p>By Jeffrey Dyer · Based on the Parks Canada reservation schedule. This independent guide stores your filters in the link.</p></footer>
 </main>
 </body></html>

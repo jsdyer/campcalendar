@@ -8,8 +8,58 @@ const columns = [...season.querySelectorAll(".season-month")];
 const counts = new Intl.NumberFormat("en-CA");
 const shares = new Intl.NumberFormat("en-CA", {style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1});
 const tableRows = [...season.querySelectorAll("tbody tr")];
+const {park, period} = season.dataset;
+const archiveMonths = new Set(season.dataset.months.split(","));
+const parks = JSON.parse(season.querySelector("#season-parks").textContent);
+const query = new URLSearchParams(location.search);
+const otherPark = query.get("compare");
+const compare = parks.includes(otherPark) && otherPark !== park ? otherPark : "";
+const guideLink = document.querySelector(".guide-actions .action");
+const monthLink = season.querySelector("#season-compare");
+const unavailable = season.querySelector("#season-unavailable");
+const root = monthLink.getAttribute("href");
 
-function render() {
+// A park-wide guide opens its busiest month for inspection. Its main link
+// compares the whole season until the visitor selects an individual month.
+let wholeSeason = period === "0";
+for (const [name, control] of [["day", day], ["type", gear], ["month", month], ["width", width]]) {
+  const value = query.get(name);
+  if ([...control.options].some(option => option.value === value)) {
+    control.value = value;
+    if (control === month) wholeSeason = false;
+  }
+}
+
+function parameters(period, forGuide) {
+  const params = new URLSearchParams();
+  if (!forGuide) params.set("park", park);
+  params.set("month", period);
+  if (compare) params.set("compare", compare);
+  if (gear.value !== "all") params.set("type", gear.value);
+  if (day.value !== "all") params.set("day", day.value);
+  if (forGuide && width.value === "equal") params.set("width", "equal");
+  return params;
+}
+
+function syncLinks(label, updateUrl) {
+  const period = wholeSeason ? "0" : month.value;
+  const available = archiveMonths.has(month.value);
+  guideLink.hidden = !wholeSeason && !available;
+  guideLink.href = root + "?" + parameters(period, false);
+  monthLink.hidden = !available;
+  monthLink.href = root + "?" + parameters(month.value, false);
+  monthLink.textContent = "Compare " + label + " with " + (compare || "another park") + " using these filters";
+  unavailable.hidden = available;
+  unavailable.textContent = available ? "" : "The archive has no " + label + " arrivals at any park. Choose another month to compare.";
+  if (updateUrl) {
+    const url = new URL(location.href);
+    url.search = parameters(period, true);
+    url.hash = "booking-season";
+    history.replaceState(history.state, "", url);
+  }
+}
+
+function render(updateUrl = false) {
   const group = gear.value + "/" + day.value;
   const rows = columns.map(column => data[column.dataset.month]?.[group]);
   const total = rows.reduce((sum, stats) => sum + (stats?.[0] ?? 0), 0);
@@ -25,6 +75,9 @@ function render() {
     column.style.width = proportion * 100 + "%";
     column.classList.toggle("empty-month", !count);
     column.classList.toggle("is-selected", column.dataset.month === month.value);
+    if (column.dataset.month === month.value) column.setAttribute("aria-current", "true");
+    else column.removeAttribute("aria-current");
+    column.href = "?" + parameters(column.dataset.month, true) + "#booking-season";
     column.querySelector(".month-name").textContent = month.options[i].text.slice(0, 3);
     const title = month.options[i].text + " · " + (count ? counts.format(count) + " reservations" : "No matching records");
     column.setAttribute("aria-label", title);
@@ -45,6 +98,7 @@ function render() {
   });
   const selected = rows[month.selectedIndex];
   const label = month.selectedOptions[0].text;
+  syncLinks(label, updateUrl);
   season.querySelector("#season-readout").textContent = selected
     ? label + " · " + counts.format(selected[0]) + " reservations · " + selected[2] +
       (selected[2] === 1 ? " day" : " days") + " ahead at the median"
@@ -58,14 +112,21 @@ function render() {
   }
 }
 
-for (const control of [gear, day, width, month]) control.addEventListener("change", render);
+for (const control of [gear, day, width, month]) {
+  control.addEventListener("change", () => {
+    if (control === month) wholeSeason = false;
+    render(true);
+  });
+}
 for (const column of columns) {
   column.addEventListener("click", event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     month.value = column.dataset.month;
-    render();
+    wholeSeason = false;
+    render(true);
   });
 }
 render();
 season.querySelector(".season-controls").hidden = false;
+season.querySelector("#season-return").hidden = false;

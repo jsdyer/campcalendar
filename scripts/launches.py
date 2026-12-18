@@ -23,6 +23,9 @@ ZONES = dict(
     NTT="Northwest Territories",
     YT="Yukon",
 )
+# Parks Canada uses this combined label for some BC listings. Do not infer
+# UTC offsets or silently replace it with a different abbreviation.
+ZONES["MDT/ABT"] = ""
 FILE = "data/launches.json"
 
 
@@ -96,13 +99,24 @@ def validate(data):
     rows = data["rows"]
     if len(rows) < 40 or len({r["region"] for r in rows}) < 12:
         raise ValueError("Incomplete federal schedule")
+    events = set()
     for r in rows:
         if (
             not r["url"].startswith("https://parks.canada.ca/")
-            or not all(r["offers"])
+            or not r["region"].strip()
+            or not r["park"].strip()
+            or not isinstance(r["queue"], bool)
+            or not isinstance(r["offers"], list)
+            or not all(offer.strip() for offer in r["offers"])
             or not r["offers"]
         ):
             raise ValueError(r)
+        # The same site may appear in two regions, or once per activity.
+        # An identical offering in one region would overwrite its .ics file.
+        event = (r["region"], r["park"], tuple(sorted(r["offers"])))
+        if event in events:
+            raise ValueError(f"Duplicate reservation listing for {r['park']}")
+        events.add(event)
         if r["day"]:
             if date.fromisoformat(r["day"]).year not in (
                 data["season"] - 1,
@@ -110,12 +124,14 @@ def validate(data):
             ):
                 raise ValueError(r)
             if (
-                not re.fullmatch(r"\d{1,2}(:[0-5]\d)? [ap]m [A-Z]+", r["clock"])
+                not re.fullmatch(r"(?:[1-9]|1[0-2])(?::[0-5]\d)? [ap]m [A-Z/]+", r["clock"])
                 or r["clock"].split()[-1] not in ZONES
             ):
                 raise ValueError(r)
         elif r["clock"]:
             raise ValueError(r)
+    if not any(r["day"].startswith(f"{data['season']}-") for r in rows):
+        raise ValueError("No reservation dates in the requested season")
 
 
 def fold(line):
@@ -144,6 +160,9 @@ def calendar(folder, r, checked):
     day = date.fromisoformat(r["day"])
     desc = " · ".join(r["offers"]) + ("\nQueue announced." if r["queue"] else "")
     desc += "\nCheck for changes before booking. " + SOURCE + "#dates"
+    title = f'{r["clock"]} · {r["park"]} reservations open'
+    if len(r["offers"]) == 1:
+        title += " · " + r["offers"][0]
     lines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
@@ -154,7 +173,7 @@ def calendar(folder, r, checked):
         "DTSTART;VALUE=DATE:" + day.strftime("%Y%m%d"),
         "DTEND;VALUE=DATE:" + (day + timedelta(days=1)).strftime("%Y%m%d"),
         "TRANSP:TRANSPARENT",
-        "SUMMARY:" + ical(f'{r["clock"]} · {r["park"]} reservations open'),
+        "SUMMARY:" + ical(title),
         "DESCRIPTION:" + ical(desc),
         "URL:" + SOURCE + "#dates",
         "END:VEVENT",
@@ -178,12 +197,17 @@ def build_launches(stage):
         if r["day"]:
             d = date.fromisoformat(r["day"])
             zone = ZONES[r["clock"].split()[-1]]
-            label = f'{d:%a, %b} {d.day}, {d.year} · {escape(r["clock"])} ({zone})'
-            save = f'<a download href="./{calendar(folder,r,data["checked"])}">Save date (.ics)</a>'
+            label = f'<time datetime="{d}">{d:%a, %b} {d.day}, {d.year}</time> · {escape(r["clock"])}'
+            if zone:
+                label += f" ({zone})"
+            name = f'Save date (.ics) for {r["park"]}, {r["region"]}, {r["offers"][0]}, {d:%B} {d.day}, {d.year}'
+            save = f'<a download href="./{calendar(folder,r,data["checked"])}" aria-label="{escape(name)}">Save date (.ics)</a>'
         queue = " · Queue announced" if r["queue"] else ""
         cards.append(
-            f"""<li data-region="{escape(r["region"])}"><div><strong>{label}</strong><br>{escape(r["region"])}{queue}<br>{save}</div>
-<div><h2><a href="{escape(r["url"])}">{escape(r["park"])}</a></h2>{escape(" · ".join(r["offers"]))}</div></li>"""
+            f"""<li data-region="{escape(r["region"])}">
+<div><h2><a href="{escape(r["url"])}">{escape(r["park"])}</a></h2>
+<span class="region">{escape(r["region"])}{queue}</span><p>{escape(" · ".join(r["offers"]))}</p></div>
+<div class="opening"><strong>{label}</strong> {save}</div></li>"""
         )
     path = folder / "index.html"
     html = path.read_text()
@@ -202,10 +226,13 @@ if __name__ == "__main__":
     import sys
 
     source = urlopen(SOURCE, timeout=45).read().decode()
+    season = int(sys.argv[1])
+    if set(re.findall(r"Reservation launch date\s+(\d{4})", source)) != {str(season)}:
+        raise ValueError("Check the season in the Parks Canada table headings")
     table = Schedule()
     table.feed(source)
     data = dict(
-        season=int(sys.argv[1]),
+        season=season,
         checked=datetime.now(timezone.utc).date().isoformat(),
         rows=table.rows,
     )

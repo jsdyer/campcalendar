@@ -1,6 +1,6 @@
 {
   "season": 2027,
-  "checked": "2026-12-04",
+  "checked": "2026-12-18",
   "rows": [
     {
       "region": "Newfoundland and Labrador",
@@ -530,7 +530,7 @@
         "Burgess Shale - Stanley Glacier Guided Hike"
       ],
       "day": "2027-01-19",
-      "clock": "8 am MT",
+      "clock": "8 am MDT/ABT",
       "queue": true
     },
     {
@@ -541,7 +541,7 @@
         "Backcountry camping (Banff, Kootenay, and Yoho national parks)"
       ],
       "day": "2027-01-25",
-      "clock": "8 am MT",
+      "clock": "8 am MDT/ABT",
       "queue": true
     },
     {
@@ -590,7 +590,7 @@
         "Burgess Shale - Mt. Stephen and Walcott Quarry Guided Hikes"
       ],
       "day": "2027-01-19",
-      "clock": "8 am MT",
+      "clock": "8 am MDT/ABT",
       "queue": true
     },
     {
@@ -602,7 +602,7 @@
         "Takakkaw Falls"
       ],
       "day": "2027-01-25",
-      "clock": "8 am MT",
+      "clock": "8 am MDT/ABT",
       "queue": true
     },
     {
@@ -613,7 +613,7 @@
         "Lake O'Hara Camping"
       ],
       "day": "2027-01-21",
-      "clock": "8 am MT",
+      "clock": "8 am MDT/ABT",
       "queue": true
     },
     {

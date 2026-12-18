@@ -49,5 +49,20 @@
     10,
     11
   ],
-  "retrieved": "2026-12-16"
+  "quality": {
+    "multiTentMarkedRV": 50081,
+    "includedByEquipment": {
+      "RV": 247034,
+      "Tent": 259893
+    },
+    "excludedByReason": {
+      "notCampsite": 16236,
+      "unclassifiedEquipment": 1,
+      "badDateOrNights": 0,
+      "missingPark": 0,
+      "createdAfterArrival": 658,
+      "noOvernightStay": 0
+    }
+  },
+  "retrieved": "2026-12-18"
 }
