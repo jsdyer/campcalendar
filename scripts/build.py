@@ -3,6 +3,7 @@
 from html import escape
 from launches import build_launches
 from guides import build_guides, link
+from trips import menu
 import json
 from pathlib import Path
 import re
@@ -65,6 +66,7 @@ def build(root=ROOT):
             if placeholder not in page:
                 raise ValueError(f"Missing template placeholder: {placeholder}")
             page = page.replace(placeholder, escape(tool[key], quote=True))
+        page = page.replace("{{TRIPS}}", menu("./"))
         route = guides.get("Rissers Beach", {}).get("7")
         example = link(route + "#booking-season", "Explore the Rissers Beach booking season") if route else ""
         route_json = json.dumps(guides, ensure_ascii=False).replace("<", "\\u003c")

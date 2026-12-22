@@ -176,6 +176,10 @@ def park_page(stage, status, months, park, m, eligible):
     if park in PARK_PROFILES:
         official = "https://parks.novascotia.ca/park/" + PARK_PROFILES[park]
         body += f'<p>{link(official, f"Check facilities, maps and park notices for {park_name} at Nova Scotia Parks")}</p>'
+    from trips import JULY, AUGUST, SHOULDER, QUESTIONS
+    related = {6: SHOULDER, 7: JULY, 8: AUGUST, 9: SHOULDER}.get(m)
+    if related:
+        body += f'<p>Compare parks · {link(root + related, QUESTIONS[related])}</p>'
     body += sources(status)
     crumbs = [(root + "parks/", "Nova Scotia park guides")]
     if m:
@@ -188,7 +192,8 @@ def build_guides(stage):
     parks = sorted(p for p,g in months[0].items() if g["all/all"][0] >= MIN_BOOKINGS)
     if not parks or len({slug(p) for p in parks}) != len(parks):
         raise ValueError("Missing guides or duplicate park URLs")
-    routes = ["parks/", "booking-dates/", "weekends/"]
+    from trips import build_trips, menu
+    routes = ["parks/", "booking-dates/", "weekends/"] + build_trips(stage, status, months)
     cards = []
     index = {}
     for park in parks:
@@ -201,7 +206,7 @@ def build_guides(stage):
         name = NAMES.get(park,park)
         cards.append(f'<li>{link(slug(park) + "/", name)}<span>{row[0]:,} bookings · median {days(row[2])}</span></li>')
     descr = 'Find historical tent and RV booking lead times for Nova Scotia provincial campgrounds. Compare arrival months, equipment, weekdays and weekends.'
-    body = (f'<p>Choose a park, then an arrival month. Each guide covers at least {MIN_BOOKINGS} qualifying reservations. '
+    body = (menu("../") + f'<p>Choose a park, then an arrival month. Each guide covers at least {MIN_BOOKINGS} qualifying reservations. '
             f'The median is the middle booking lead time among the recorded stays.</p><ul class="guide-list">{"".join(cards)}</ul>'
             f'<p>{link(BOOKING,"See current Nova Scotia Parks reservation dates")} · {link("../booking-dates/","Parks Canada booking dates across Canada")}</p>' + sources(status))
     publish(stage,"parks/","Nova Scotia provincial park campsite booking guides",descr,"When did campers book Nova Scotia parks?",

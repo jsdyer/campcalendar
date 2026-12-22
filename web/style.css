@@ -85,3 +85,47 @@ header{border-bottom-color:#ffb261}
 .metric strong{color:#ffce70}
 select{min-height:44px}
 @media(max-width:650px){.hero{align-items:stretch;flex-direction:column}.metric{min-width:0;border:0;padding:0}.metric strong,.metric span{display:inline;margin-right:.3rem}.metric strong{font-size:1.55rem}.top{font-size:.9rem}}
+
+/* Trip guides use the same coastal masthead and ruled ledger as the explorer. */
+.trip-menu{margin:1.7rem 0;padding:1rem clamp(.9rem,2.4vw,1.45rem);background:#e2eee3;border-left:.28rem solid #386855}
+.trip-menu h2,.guide .trip-menu h2{margin:0 0 .75rem;color:#103f38;font:normal 1.45rem/1.15 Georgia,serif}
+.trip-menu ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.5rem 1.2rem;list-style:none;margin:0;padding:0}
+.trip-menu a{display:block;font-weight:630;line-height:1.4;text-decoration-thickness:1px}
+.guide:has(.trip-grid) .crumbs{margin-bottom:1.1rem}
+.guide:has(.trip-grid) h1{max-width:none;padding:clamp(1rem,2.7vw,1.5rem) 36% clamp(1rem,2.7vw,1.5rem) clamp(1rem,2.7vw,1.5rem);margin:0 0 1.2rem;background:#103f38 url(coast.svg) right bottom / 36% auto no-repeat;color:#fff8df;font-size:clamp(2rem,4.2vw,3.05rem);letter-spacing:-.02em;text-wrap:balance}
+.guide:has(.trip-grid) p{max-width:75ch}
+.guide:has(.trip-grid) .lead{font-size:clamp(1.08rem,2.3vw,1.28rem);line-height:1.45}
+.guide:has(.trip-grid) .lead strong{color:#103f38;background:#ffe1a2;padding-inline:.13em}
+.trip-action{display:flex;align-items:center;gap:1rem;padding-block:1rem;margin-top:1.1rem;border-block:1px solid #a9b9a7}
+.trip-action a{font-weight:700;flex:1 1 35%}
+.trip-action span{font-size:.93rem;flex:1 1 65%}
+.trip-grid{font-variant-numeric:tabular-nums}
+.trip-grid table{table-layout:fixed}
+.trip-grid thead th{background:#14463c;color:#fff7d8;font-weight:630;vertical-align:middle}
+.trip-grid th:first-child{width:35%;overflow-wrap:anywhere}
+.trip-grid tr:nth-child(even){background:#e4eee6}
+.trip-grid tbody th{font-weight:670;vertical-align:middle}
+.trip-grid small{display:block;color:#3d544b;line-height:1.4;font-size:.85em}
+.trip-grid td a{display:block;font-size:1.1em;font-weight:700;width:100%;text-decoration-thickness:1px}
+.trip-grid tr:focus-within,.trip-grid tr:hover{background:#fff0c7}
+.trip-grid .ruler{display:block;background:#dde0d1;margin:.35rem 0 .2rem;height:.42rem}
+.trip-grid i{display:block;height:100%;background:#235d4c}
+.trip-grid td:last-child i{background:#a7563b}
+.trip-dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:.91rem;text-align:center}
+.trip-dates div{padding:1rem .4rem;background:#e2eee3;color:#103f38}
+.trip-dates div:nth-child(2){background:#103f38;color:#ffe5a9}
+.trip-dates strong{display:block;font:normal clamp(1.2rem,3vw,1.65rem)/1.12 Georgia,serif;margin:.35rem 0}
+@media(max-width:630px){
+ .guide:has(.trip-grid) h1{padding:1rem 1rem clamp(5rem,21vw,7rem);background-size:auto clamp(5rem,21vw,7rem);font-size:clamp(1.75rem,6.5vw,2.15rem)}
+ .trip-action{display:grid;gap:.4rem}
+ .trip-grid thead th{overflow-wrap:anywhere}
+ .trip-grid td,.trip-grid th{line-height:1.35}
+ .trip-grid td a{padding:.15rem 0}
+ .trip-dates{font-size:.85rem}
+}
+@media print{
+ .trip-menu,.trip-action{display:none}
+ .guide:has(.trip-grid) h1{background:none;color:#103f38;padding:0;font-size:22pt}
+ .trip-grid tr{break-inside:avoid}
+ .trip-grid thead th{color:#103f38}
+}

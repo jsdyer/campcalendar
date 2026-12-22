@@ -208,6 +208,30 @@ def main():
                 assert page.input_value('#name') == 'Natal Day'
                 assert page.input_value('#year') == '2011'
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                # Each comparison is legible offline. Links preserve the relevant filters.
+                page.goto(base)
+                trips = page.locator('.trip-menu a').evaluate_all('(items) => items.map(a => a.href)')
+                assert len(set(trips)) == 4
+                for url in trips:
+                    for width in (320, 1280):
+                        offline.set_viewport_size({"width": width, "height": 840})
+                        offline.goto(url)
+                        assert offline.locator('.trip-grid tbody tr').count() >= 2
+                        assert offline.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    page.goto(url)
+                    cell = page.locator('.trip-grid tbody td a').first
+                    value = cell.inner_text()
+                    cell.click()
+                    if 'labour-day' in url:
+                        page.locator('#cards strong').first.wait_for()
+                        assert page.input_value('#name') == 'Labour Day'
+                        assert value in page.inner_text('#cards')
+                    else:
+                        page.locator('#annual-content table').wait_for(state="attached")
+                        assert page.input_value('#day') == 'weekend'
+                        assert page.input_value('#type') == ('RV' if 'august-rv' in url else 'Tent')
+                        if 'july-tent' not in url:
+                            assert value == page.locator('#annual-content tbody tr').first.locator('td b').first.inner_text().split()[0]
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: comparison filters, project subpath and mobile layout")

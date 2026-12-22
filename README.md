@@ -11,7 +11,20 @@ Use the booking season mosaic in any park guide to see which arrival months were
 
 The Nova Scotia BurnSafe map and provincial park rules are linked beside the trip planner for checks on the day of the visit.
 Choose Long weekends for a year-by-year comparison. At Rissers Beach in 2024, the median booking lead for Labour Day weekend was 52 days, against 12 days on the two neighbouring weekends combined.
+The four trip comparisons put parks side by side. For example, at Porters Lake in August 2024, RV stays starting on Fridays and Saturdays had a median booking lead of 104 days. For Sunday through Thursday starts it was five days. Select either figure to check other years before planning.
 <!-- /coolcode:guide -->
+
+## Compare parks for a specific trip
+
+* [Short-notice tent trips in July](https://coolcode.ca/campcalendar/plan/july-tent-camping/) ranks Friday and Saturday arrivals by the share booked from zero to seven days ahead. The denominator pools each park’s matching reservations across the archive, with a minimum of 100. The most recent annual median is a separate measure.
+* [August RV arrivals](https://coolcode.ca/campcalendar/plan/august-rv-camping/) compares Friday and Saturday against Sunday through Thursday.
+* [June or September tent weekends](https://coolcode.ca/campcalendar/plan/june-or-september/) holds the equipment and arrival days constant while changing months.
+* [Labour Day weekend](https://coolcode.ca/campcalendar/plan/labour-day-weekend/) compares the latest year’s pre-holiday Friday and Saturday arrivals with their two neighbours. The all-parks total includes reservations at parks without a publishable comparison.
+
+The two annual equipment comparisons require 30 reservations per group in the most recent year to reduce the influence of small samples. Read the latest year alongside the pooled medians. Booking behaviour can change sharply between seasons. None of these results measure availability.
+
+The offline build regenerates the four comparisons and sitemap from the validated monthly files. Edit the comparison selections and annual threshold in `scripts/trips.py`, then run the development checks below. For a browser check after building, install the test-only packages from `tests/browser-requirements.txt` with Chromium and run `python3 tests/browser_smoke.py`. Publishing uses the existing main branch workflow. No extra download or schedule is needed.
+
 
 ## Reading the records
 
