@@ -38,6 +38,10 @@ The province supplies both `Equipment` and `TentOrRV`. The [official breakdown b
 
 Of 523,822 source records, 16,236 were outside the campsite category, 658 had a creation date after arrival and one otherwise qualifying record had unclassified equipment. The remaining 506,927 reservations split into 259,893 tents and 247,034 RVs across 20 parks. The [edition totals](https://coolcode.ca/campcalendar/data/status.json) and the grouped downloads let readers check these counts without sharing the reservation file.
 
+### Comparing parks close together
+
+The [provincial entrance CSV](https://data.novascotia.ca/api/v3/views/c6mf-qy4u/export.csv) is a separate 5 May 2026 snapshot. To update `web/entrances.mjs`, take the 20 Camping rows, remove “ Provincial Park”, match Caribou-Munroe Island to Caribou Munroes and Ellenwood to Ellenwood Lake, and reverse POINT longitude and latitude into six-decimal latitude/longitude pairs. The suggested alternative is the nearest entrance outside the selected pair by great-circle distance. It can be across water. Follow the OpenStreetMap link to check the approach. No map requests run when comparing bookings.
+
 Contains information licensed under the [Open Government Licence – Nova Scotia](https://support.novascotia.ca/services/open-data-portal-licence).
 
 [Browse the park and arrival-month guides](https://coolcode.ca/campcalendar/parks/). Each uses at least 100 recorded reservations in the saved edition. The source pools all covered years. The park directory and its sitemap rebuild from the validated snapshot. Each month guide opens the comparison with its park and month selected. Nova Scotia Parks publishes [current reservation dates and availability](https://parks.novascotia.ca/make-reservation).

@@ -34,6 +34,12 @@ def main():
                 page.goto(f"http://127.0.0.1:{server.server_port}/campcalendar/")
                 page.locator("#result article").first.wait_for()
                 assert page.locator("#result article").count() == 2
+                assert page.locator(".entrance a[referrerpolicy=no-referrer]").count() == 2
+                page.get_by_role("link", name="Compare with Thomas Raddall").first.click()
+                page.wait_for_selector("#result article:nth-child(2) h2:text('Thomas Raddall')")
+                assert "compare=Thomas+Raddall" in page.url
+                page.get_by_role("button", name="Reset").click()
+                page.wait_for_selector("#result article:nth-child(2) h2:text('Graves Island')")
                 # Hold July while the previous all-month comparison is visible.
                 pending = []
                 page.route("**/month-7.json", lambda route: pending.append(route))

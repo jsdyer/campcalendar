@@ -40,6 +40,7 @@ body.comparison {--honey:#ffe6af;--sky:#dfece4;--shore:#77431d;color:#193830}
 #result .large{font-size:clamp(2.1rem,3.9vw,2.8rem);line-height:1.22;letter-spacing:-.035em}
 #result .range{margin:0 0 .7rem;font-size:.88rem}
 #result h3{margin:.5rem 0;border-top:1px solid #ccd1be;padding-top:.55rem}
+#result .entrance{font-size:.9rem;border-top:1px solid #ccd1be;padding-top:.65rem;margin:.7rem 0 0;line-height:1.6}
 .bars{margin:.45rem 0 .75rem}
 #result .barrow{display:grid;grid-template-columns:5.15rem 1fr 3.5rem 3.8rem;gap:.4rem;align-items:center;margin:.24rem 0;font-size:.88rem}
 #result .track{order:0;background:#e7e8dd}
@@ -100,8 +101,9 @@ body.comparison {--honey:#ffe6af;--sky:#dfece4;--shore:#77431d;color:#193830}
 }
 @media(max-width:540px){
   .comparison .inner{width:93%}
-  #result{grid-template-rows:repeat(6,auto);gap:0 .45rem}
-  #result article{display:grid;grid-row:1/7;grid-template-rows:subgrid;padding:.65rem .5rem}
+  #result{grid-template-rows:repeat(7,auto);gap:0 .45rem}
+  #result article{display:grid;grid-row:1/8;grid-template-rows:subgrid;padding:.65rem .5rem}
+  #result .entrance{grid-row:7;font-size:.8rem}
   #result h2{font-size:1.35rem}
   #result .lead{display:block;font-size:.79rem}
   #result .large{display:block;font-size:1.78rem}
@@ -135,6 +137,6 @@ body.comparison {--honey:#ffe6af;--sky:#dfece4;--shore:#77431d;color:#193830}
   #annual tr{break-inside:avoid}
   #annual td,#annual th{padding:2pt}
   #annual td span{display:inline;margin-left:.5em}
-  #result a,.context a,footer{display:none}
+  #result .entrance,#result a,.context a,footer{display:none}
   .context::after{content:" Source · Nova Scotia Open Data · 4zt7-x443. Contains information licensed under the Open Government Licence – Nova Scotia. Camp Calendar · By Jeffrey Dyer · coolcode.ca/campcalendar/"}
 }

@@ -1,5 +1,6 @@
 import {el, node, read, option, format} from "./shared.mjs";
 import {bands, summarize, annualCells, days, difference} from "./model.mjs";
+import {entrance} from "./entrances.mjs";
 
 const cache = new Map();
 const guideRoutes = JSON.parse(el("guide-routes").textContent);
@@ -49,6 +50,25 @@ function panel(park, other, query, stats) {
     anchor.href = guide + "?" + params + "#booking-season";
     box.append(anchor);
   }
+  return box;
+}
+
+function comparisonCard(park, other, query, stats) {
+  const box = panel(park, other, query, stats);
+  const location = entrance(park, other, status.parks);
+  if (!location) return box;
+  const row = node("p", undefined, "entrance");
+  const map = node("a", "View " + park + " entrance on OpenStreetMap");
+  map.href = location.url;
+  map.referrerPolicy = "no-referrer";
+  row.append(map);
+  if (location.nearby) {
+    const {name, km} = location.nearby;
+    const compare = node("a", "Compare with " + name);
+    compare.href = "?" + new URLSearchParams({...query, park, compare:name}) + "#result";
+    row.append(node("br"), compare, " · about " + Math.round(km) + " km in a straight line");
+  }
+  box.append(row);
   return box;
 }
 
@@ -140,7 +160,7 @@ async function render() {
     el("scope").textContent = label;
     el("notice").textContent = label + ". " + message;
     el("notice").className = "sr-only";
-    el("result").replaceChildren(...parks.map((p,i) => panel(p, parks[1-i], query, stats[i])));
+    el("result").replaceChildren(...parks.map((p,i) => comparisonCard(p, parks[1-i], query, stats[i])));
     el("summary").hidden = el("tools").hidden = false;
     el("image").hidden = park === compare || !stats.every(s => s && s.count >= 5);
     el("jump").hidden = !stats.some(Boolean);
