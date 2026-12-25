@@ -18,6 +18,47 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def check_race(browser, base, width):
+    page = browser.new_page(viewport={"width": width, "height": 850},
+                            reduced_motion="reduce", extra_http_headers={"DNT": "1"})
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(base)
+    page.locator("#race-options button").first.press("Enter")
+    assert "race=answer" in page.url
+    assert "Correct!" in page.inner_text("#race-verdict")
+    assert "120 days · 235 stays" in page.inner_text("#race-totals")
+    assert "45 days · 149 stays" in page.inner_text("#race-totals")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.click("#race-previous")
+    page.reload()
+    page.wait_for_selector("#race-winner:text('Rissers Beach by 115 days')")
+    assert "7 days · 148 stays" in page.inner_text("#race-totals")
+    assert "122 days · 131 stays" in page.inner_text("#race-totals")
+    page.click("#race-later")
+    page.wait_for_selector("#race-winner:text('Caribou Munroes by 75 days')")
+    table = page.locator("#race-table").get_attribute("href")
+    page.click("#race-more")
+    page.wait_for_selector("#race-options button")
+    assert "race=play" in page.url and page.locator("#race-result").is_hidden()
+    page.click("#race-pick")
+    page.select_option("#race-a", "Caribou Munroes")
+    page.select_option("#race-b", "Rissers Beach")
+    page.select_option("#race-year", "2024")
+    page.select_option("#race-month", "4")
+    page.click("#race-settings button")
+    page.wait_for_selector("#race-winner:text('No race for this trip')")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.goto(base + table)
+    page.wait_for_selector("#annual[open] tbody")
+    assert page.locator("#race").is_hidden()
+    row = page.locator("#annual tbody tr").filter(has_text="2024")
+    assert row.locator("td b").all_inner_texts() == ["120 days", "45 days"]
+    assert not errors, errors
+    page.close()
+
+
+
 def main():
     screenshots = ROOT / "browser-checks"
     screenshots.mkdir(exist_ok=True)
@@ -28,6 +69,8 @@ def main():
         try:
             with sync_playwright() as p:
                 browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"))
+                for width in (320, 1280):
+                    check_race(browser, f"http://127.0.0.1:{server.server_port}/campcalendar/", width)
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))

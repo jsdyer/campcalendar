@@ -1,0 +1,94 @@
+/* 30-day blocks count back from arrival. Both lanes share the scale. */
+#race {margin:1rem 0;scroll-margin:1rem}
+.booking-board {display:grid;grid-template-columns:1.12fr 1fr;border-radius:14px;overflow:hidden;background:#fff9e6;border:1px solid #6a7967;box-shadow:0 4px #16393028}
+.course {min-width:0;display:flex;flex-direction:column;background:#10332f;color:#fff6df}
+.shoreline {display:block;width:100%;height:auto;max-height:175px}
+#race-map {display:flex;flex-direction:column;justify-content:center;padding:.2rem clamp(14px,2vw,24px) 1.1rem;gap:.9rem;flex:1;scroll-margin-top:8px}
+.route {--colour:#ffb75e;--van:#e7823e}
+.route+.route {--colour:#76dfd3;--van:#249e9e}
+.route-head,.route-key {display:flex;align-items:baseline;justify-content:space-between;gap:.45rem;line-height:1.28}
+.route-head {font-size:clamp(1rem,1.7vw,1.23rem)}
+.route-head b {color:var(--colour);white-space:nowrap;font-variant-numeric:tabular-nums}
+.route-key {color:#cee2cf;font-size:.79rem}
+.runway {--rv:clamp(55px,7.8vw,88px);padding-inline:calc(var(--rv) / 2);margin-top:5px}
+.road {height:calc(var(--rv)*.5 + 8px);position:relative;border-bottom:2px solid #79968b;background:linear-gradient(90deg, #52736b 1px,transparent 1px) 0 bottom/calc(100% / var(--columns)) 56% repeat-x;box-shadow:1px 0 #76958a}
+.road::before {position:absolute;content:"";inset:auto 0 0;height:56%;background:#a0c8ad18}
+.road i {position:absolute;right:0;width:calc(100% * var(--lead));bottom:0;height:7px;background:var(--colour)}
+.road svg {position:absolute;left:calc(100% - var(--lead) * 100%);bottom:7px;width:var(--rv);height:calc(var(--rv)*.5);translate:-50% 0;color:var(--van);overflow:visible}
+@media(prefers-reduced-motion:no-preference){
+  .reversing .road svg{animation:back-up 1.2s cubic-bezier(.24,.63,.34,1)}
+  .reversing .road i{animation:lead-line 1.2s cubic-bezier(.24,.63,.34,1)}
+  @keyframes back-up {from{left:100%}}
+  @keyframes lead-line {from{width:0}}
+}
+.race-panel {min-width:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(16px,2.4vw,30px);gap:14px}
+#race-scope,#race-verdict {display:block;color:#804319;font-size:.84rem;line-height:1.4}
+#race-verdict {color:#206253}
+.race-panel h2 {text-wrap:balance;font:bold clamp(1.6rem,3.2vw,2.25rem)/1.06 Georgia,serif;letter-spacing:-.035em;color:#103b34;margin:.13rem 0}
+.race-panel p {font-size:.94rem;line-height:1.45;margin:.5rem 0 0}
+#race-totals{white-space:pre-line;font-size:.87rem;line-height:1.6;font-weight:650}
+#race-options {display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:.9rem}
+#race-options button:last-child {grid-column:1/-1}
+#race button,#race-table {min-height:42px;padding:.5rem .67rem;border-radius:7px}
+#race-options button:first-child {color:#422804;background:#ffbd71;border-color:#945520}
+#race-options button:nth-child(2){color:#07342d;background:#8de5d7;border-color:#24867a}
+#race button:hover,#race-table:hover {text-decoration:underline;text-underline-offset:.12em;box-shadow:0 1px 0 #102a22}
+#race :focus-visible {outline:3px solid #a64317;outline-offset:3px}
+.game-row {display:flex;align-items:center;flex-wrap:wrap;gap:.48rem}
+#race-turn button,#race-settings button {background:#185a48;color:#fffbed;border:1px solid #104638;flex:1 0 auto}
+#race-turn #race-again {background:none;color:#154537}
+#race-menu {border-top:1px solid #b7b99c;gap:0 .5rem;justify-content:space-between}
+#race-menu button,#race-menu a {font:650 .85rem/1.15 system-ui,sans-serif;text-decoration:underline;border:0;background:none;padding:.6rem 0;text-align:center;display:inline-flex;align-items:center}
+#race-shared {font-size:.9rem}
+#race-shared:empty {display:none}
+#race-shared input {box-sizing:border-box;width:100%}
+#race-settings:not([hidden]) {margin:.5rem 0;background:#e1ecdd;display:flex;align-items:end;border:1px solid #8ca193;border-radius:10px;padding:1rem;gap:.7rem}
+#race-settings label {flex:1 1 140px}
+#race-settings button {flex:1 0 9rem}
+.race-note {font-size:.84rem;margin:.6rem 0;line-height:1.4}
+#explorer-title {font:700 1.62rem/1.1 Georgia,serif;letter-spacing:-.02em;margin:1.55rem 0 0}
+.sections {gap:0 1rem}
+@media(max-width:930px){
+  #race button{font-size:.84rem;padding-inline:.55rem}
+  #race-turn {gap:.33rem}
+  .race-panel {gap:10px}
+  #race-totals {font-size:.82rem}
+}
+@media(max-width:740px){
+  .comparison .inner {width:94%}
+  .comparison .top {padding:.32rem 0;font-size:.85rem}
+  .mast {padding:.6rem 0}
+  .mast h1 {font-size:2rem}
+  .mast p {font-size:.92rem;margin:.25rem 0}
+  .sections {display:flex;justify-content:flex-start;gap:0 .85rem;line-height:1.3;font-size:.84rem}
+  .sections a{padding:.45rem 0}
+  #race{margin-top:.6rem}
+  .booking-board {display:flex;flex-direction:column}
+  .shoreline {height:auto;max-height:126px}
+  .race-panel{padding:14px 16px 4px}
+  .race-panel h2{font-size:1.67rem}
+  .race-panel p{font-size:.91rem;margin-top:.38rem}
+  #race-map{gap:.55rem;padding:.1rem 16px .7rem}
+  .runway {--rv:61px;margin:0}
+  .route-head {font-size:1.02rem}
+  .route-key {font-size:.77rem}
+  #race-options{margin-top:.63rem;gap:.35rem}
+  #race-menu{gap:0 .43rem}
+  #race-menu a,#race-menu button{padding-inline:0;font-size:.81rem}
+  #race-settings label {flex-basis:124px}
+  #race-settings select {font-size:1rem}
+}
+@media(max-width:365px) {
+  #race-menu button,#race-menu a {font-size:.75rem}
+  #race button {padding-inline:.3rem}
+  #race-menu button {padding-inline:0}
+  .race-panel{padding:12px 12px 4px}
+  #race-scope{font-size:.8rem}
+  #race-totals{font-size:.78rem}
+  #race button {font-size:.8rem}
+  .route-head{font-size:.95rem}
+}
+@media(forced-colors:active) {
+  .road i{border:3px solid Highlight}
+}
+@media print {#race{display:none}}

@@ -1,5 +1,6 @@
 import {el, node, read, option, format} from "./shared.mjs";
 import {bands, summarize, annualCells, days, difference} from "./model.mjs";
+import {bookingRace} from "./race.mjs";
 import {entrance} from "./entrances.mjs";
 
 const cache = new Map();
@@ -250,6 +251,7 @@ try {
   el("filters").onsubmit = event => event.preventDefault();
   el("filters").addEventListener("change",changeSelection);
   if (location.hash === "#annual") el("annual").open = true;
+  bookingRace(status,load);
   await render();
 } catch {
   el("notice").className = "";

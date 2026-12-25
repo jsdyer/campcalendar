@@ -3,6 +3,8 @@
 [Open Camp Calendar](https://coolcode.ca/campcalendar/)
 
 <!-- coolcode:guide -->
+Race two RVs back from arrival. For August stays starting on a Friday or Saturday, the 2024 medians were 120 days ahead at Caribou Munroes and 45 days at Rissers Beach. Choose 2023 to see the lead reverse. Change the parks, year, month or days of arrival. The numbers describe booking history and cannot predict availability.
+
 Choose the July RV example to compare Rissers Beach and Graves Island. For Friday or Saturday arrivals in 2011–2024, the median booking leads were 97 and 53 days. Choose Compare years to see how much that changed. In 2024 alone the two medians were 93 and 92 days. Save a chart, copy the link or print the comparison.
 
 Find Parks Canada reservation opening dates across all ten provinces, Yukon and the Northwest Territories. Filter by campground or activity, then save an all-day note with the published time. The separate historical comparison covers Nova Scotia provincial parks.
@@ -13,6 +15,14 @@ The Nova Scotia BurnSafe map and provincial park rules are linked beside the tri
 Choose Long weekends for a year-by-year comparison. At Rissers Beach in 2024, the median booking lead for Labour Day weekend was 52 days, against 12 days on the two neighbouring weekends combined.
 The four trip comparisons put parks side by side. For example, at Porters Lake in August 2024, RV stays starting on Fridays and Saturdays had a median booking lead of 104 days. For Sunday through Thursday starts it was five days. Select either figure to check other years before planning.
 <!-- /coolcode:guide -->
+
+## RV booking race
+
+[Guess the 2024 winner](https://coolcode.ca/campcalendar/?race=play&year=2024&park=Caribou+Munroes&compare=Rissers+Beach&month=8&type=RV&day=weekend) · [See the result](https://coolcode.ca/campcalendar/?race=answer&year=2024&park=Caribou+Munroes&compare=Rissers+Beach&month=8&type=RV&day=weekend) · [Check all years](https://coolcode.ca/campcalendar/?park=Caribou+Munroes&compare=Rissers+Beach&month=8&type=RV&day=weekend#annual)
+
+In August 2023, 148 RV reservations at Caribou Munroes that started on a Friday or Saturday had a median booking lead of 7 days, compared with 122 days for 131 stays at Rissers Beach. One year later the medians were 120 days (235 stays) and 45 days (149 stays). Lead time runs from booking creation to arrival. A larger median moves the illustrated RV farther left. Each full box is 30 days. The scale is the same for every year in the selected trip. This comparison does not show a booking deadline or explain why behaviour changed.
+
+Choose Change trip to select parks and arrival filters. The game compares only RV stays. It uses the same annual summaries as the explorer. Medians require at least five qualifying stays in each group. The game distinguishes same-day bookings, suppressed medians, missing records, and ties. Year buttons skip years without a comparable pair. The copy link includes the filters and reveal state. Guesses stay in this tab. Existing comparison links continue to open the original filters, tables and exports.
 
 ## Compare parks for a specific trip
 
@@ -76,6 +86,8 @@ Annual visits, occupied nights and reservation launch totals cannot establish th
 ## Development
 
 The browser interface lives in `web/`. Run `python3 scripts/refresh.py` to retrieve the source records. Run `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests`, and `python3 scripts/build.py` for a local build. Successful main builds deploy independently to GitHub Pages. Searches and comparisons stay in the browser.
+
+The default race and its filter validation live in `web/race-model.mjs`. To change the opening matchup, verify both parks have five or more stays in the matching `web/data/years-{month}.json` under the correct RV day group and year. Keep the example links working and run `python3 tests/browser_smoke.py` against the built site with Playwright and Chromium installed.
 
 <!-- schedule-reliability -->
 ## Schedule reliability

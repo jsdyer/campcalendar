@@ -9,11 +9,12 @@
 <link rel="canonical" href="https://coolcode.ca/campcalendar/">
 <link rel="stylesheet" href="./style.css">
 <link rel="stylesheet" href="./comparison.css">
+<link rel="stylesheet" href="./race.css">
 <script type="module" src="./app.mjs"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 </head>
 <body class="comparison">
-<a href="#filters" class="skip">Skip to comparison</a>
+<a href="#game-start" class="skip">Skip to Camp Calendar</a>
 <header>
   <div class="inner top">
     <a href="https://coolcode.ca/">CoolCode.ca</a>
@@ -26,15 +27,128 @@
     <div class="coverage"><strong id="count">…</strong> <span>reservations</span><span id="coverage"></span></div>
   </div>
 </header>
-<main class="inner">
+<main id="game-start" class="inner">
   <nav class="sections" aria-label="Booking guides">
-    <a href="./" aria-current="page">Compare parks</a>
+    <a id="race-link" href="./">RV race</a>
+    <a id="explorer-link" href="#filters" aria-current="page">Compare parks</a>
     <a href="./weekends/">Long weekends</a>
-    <a href="./parks/">Browse park and month guides</a>
-    <a href="./booking-dates/">Parks Canada opening dates →</a>
+    <a href="./parks/" aria-label="Park guides. Browse park and month guides">Park guides</a>
+    <a href="./booking-dates/">Parks Canada dates →</a>
   </nav>
-  <noscript><style>#explorer,.skip{display:none}</style><p>For a comparison without JavaScript, <a href="./parks/">read the individual park booking histories</a>.</p></noscript>
+  <noscript><style>#explorer,.skip,#race-link,#explorer-link{display:none}</style><p>For a comparison without JavaScript, <a href="./parks/">read the individual park booking histories</a>.</p></noscript>
+  <section id="race" hidden aria-label="Nova Scotia RV booking race">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="camper" viewBox="0 0 124 60">
+          <g stroke="#112f36" stroke-width="3" stroke-linejoin="round">
+            <path fill="#fff3ce" d="M5 48V16Q5 5 16 5h69q10 0 10 10v4H82v4h16l12 12 9 3v11H5Z"/>
+            <path fill="currentColor" d="M5 32h76v7h30l8 3v7H5Z"/>
+            <path fill="#387488" d="M85 24h12l10 11H85ZM14 13h26v12H14zm47 0h13v12H61Z"/>
+            <path fill="#97dace" d="M45 14h12v33H45Z"/>
+            <path d="M3 49h119M26 13v11" fill="none"/>
+            <circle fill="#324453" cx="26" cy="49" r="9"/><circle fill="#324453" cx="98" cy="49" r="9"/>
+          </g>
+          <path fill="#ffffff" d="M16 15h8l-8 7zm46 0h8l-8 7zm25 11h7l-7 7z"/>
+          <path stroke="#eee3b9" stroke-width="3" d="M112 42h6"/>
+          <g fill="#fff9e4"><circle cx="26" cy="49" r="3"/><circle cx="98" cy="49" r="3"/></g>
+          <path d="M14 28h21m29 0h12" stroke="#e05944" stroke-width="2"/>
+        </symbol>
+      </defs>
+    </svg>
+    <div class="booking-board">
+      <div class="course">
+        <svg class="shoreline" role="img" aria-label="Illustration of a lighthouse across a sheltered bay" viewBox="0 0 560 156" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="twilight" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#82c9cf"/><stop offset=".56" stop-color="#ffdc93"/><stop offset="1" stop-color="#ef916d"/>
+            </linearGradient>
+            <g id="spruce"><path d="M0 0-14 34H-8L-22 62H-13L-28 89H-4v15h8V89h24L13 62h9L8 34h6Z"/></g>
+          </defs>
+          <path fill="url(#twilight)" d="M0 0h560v156H0Z"/>
+          <circle cx="286" cy="73" r="46" fill="#fff2bb"/>
+          <path fill="#fff4d4" d="M88 42q11-12 29-9 13-22 32-13 15-2 19 9 19-1 28 13Zm261-17q13-9 21-8 10-20 31-5 18 0 28 13Z"/>
+          <path d="M0 81q70-28 122-16t99 16q24-8 56 3l135-6 148-9v44H0Z" fill="#799482"/>
+          <path d="m0 80 92-8 48 10 56 10-196 9Z" fill="#426a59"/>
+          <path fill="#449c9f" d="M0 95h560v61H0z"/>
+          <path stroke="#ffe6a5" stroke-width="3" stroke-linecap="round" d="M247 97h77m-67 5h46m-30 6h51m-64 8h30m-12 7h30m-44 6h22"/>
+          <path stroke="#91dbcc" stroke-width="2" d="M143 105h38m-5 10h23m135-6h31m-13-7h21m-26 16h59m-235 9h51m3-19h9"/>
+          <path stroke="#18383e" stroke-width="3" fill="none" stroke-linecap="round" d="M205 42q7-4 12 3 3-9 11-9m-39 17q6-4 10 1 2-8 8-7m144 18q4-4 9-2 0-6 6-9"/>
+          <path fill="#fffae0" d="m213 80-17 23h17Zm3 8v15h12Z"/>
+          <path fill="#17373d" d="M193 105h37l-7 4h-25Z"/>
+          <g transform="translate(401,23)">
+            <path fill="#fffbe5" d="M-9 17H9l6 57h-30z"/>
+            <path fill="#df624a" d="M-10 30h20l2 12h-24Zm-5 30h30v12h-30z"/>
+            <path d="M-10 18h20M-5 14V4H5v10m-19 0h28" fill="#ffd78a" stroke="#213c3d" stroke-width="3"/>
+            <path d="M-11 4 0-5 11 4ZM-2 26v-6h4v6zm0 23h4v7h-4Z" fill="#203a40"/>
+          </g>
+          <path fill="#264d47" d="M340 96l25-8 38-4 28-9 29-13 100-21v60H340Z"/>
+          <g fill="#345d4b">
+            <use href="#spruce" transform="translate(105 58) scale(.74)"/>
+            <use href="#spruce" transform="translate(499 10) scale(.9)"/>
+            <use href="#spruce" transform="translate(446 46) scale(.45)"/>
+            <use href="#spruce" transform="translate(465 31) scale(.6)"/>
+          </g>
+          <path fill="#193d38" d="M0 70q69 46 136 56t96 30H0ZM560 85q-45-10-79 20t-183 51h262Z"/>
+          <g fill="#10332f">
+            <use href="#spruce" transform="translate(20 -3) scale(1.5)"/>
+            <use href="#spruce" transform="translate(72 20) scale(1.14)"/>
+            <use href="#spruce" transform="translate(127 90) scale(.56)"/>
+            <use href="#spruce" transform="translate(530 8) scale(1.42)"/>
+            <use href="#spruce" transform="translate(486 48) scale(.93)"/>
+          </g>
+          <path fill="#10332f" d="M0 122q91-2 141 11t138 9q102-18 151-10t130-36v60H0Z"/>
+        </svg>
+        <div id="race-map">
+          <div class="route">
+            <div class="route-head"><strong></strong><b></b></div>
+            <div class="runway" aria-hidden="true"><div class="road"><i></i><svg><use href="#camper"/></svg></div></div>
+          </div>
+          <div class="route">
+            <div class="route-head"><strong></strong><b></b></div>
+            <div class="runway" aria-hidden="true"><div class="road"><i></i><svg><use href="#camper"/></svg></div></div>
+          </div>
+          <div class="route-key"><b id="race-scale"></b><span>Arrival</span></div>
+        </div>
+      </div>
+      <div class="race-panel">
+        <b id="race-scope"></b>
+        <div id="race-prompt">
+          <h2 id="race-question" tabindex="-1">Who booked earlier?</h2>
+          <p>Pick the park where RV campers typically booked further ahead. We compare the median days before arrival.</p>
+          <div id="race-options" role="group" aria-labelledby="race-question"></div>
+        </div>
+        <div id="race-result" role="status" tabindex="-1" hidden>
+          <b id="race-verdict"></b>
+          <h2 id="race-winner"></h2>
+          <p id="race-totals"></p>
+          <p id="race-notes"></p>
+        </div>
+        <div class="game-row" id="race-turn">
+          <button id="race-previous" type="button"></button>
+          <button id="race-later" type="button"></button>
+          <button id="race-more" type="button">Next race →</button>
+          <button id="race-again" type="button">Replay</button>
+        </div>
+        <div class="game-row" id="race-menu">
+          <button id="race-pick" type="button" aria-expanded="false" aria-controls="race-settings">Change trip</button>
+          <a id="race-table">Check years ↓</a>
+          <button id="race-copy" type="button">Copy link</button>
+        </div>
+        <span role="status" id="race-shared"></span>
+      </div>
+    </div>
+    <form id="race-settings" hidden aria-label="Choose an RV race">
+      <label>First RV park<select id="race-a"></select></label>
+      <label>Second RV park<select id="race-b"></select></label>
+      <label>RV month<select id="race-month"></select></label>
+      <label>Arrival year<select id="race-year"></select></label>
+      <label>Days of arrival<select id="race-day"></select></label>
+      <button type="submit">Play this trip</button>
+    </form>
+    <p class="race-note"><a id="race-data" download>Annual figures (JSON)</a> · Nova Scotia provincial parks · Booking history can’t tell us when a site sold out.</p>
+  </section>
   <div id="explorer">
+    <h2 id="explorer-title">Compare booking histories</h2>
     <div id="presets">
       <strong>July RV example</strong>
       <button type="button" id="weekend" aria-pressed="false">Fri–Sat</button>
@@ -78,7 +192,7 @@
     <p>Each reservation carries equal weight in the pooled comparison. Which years and sites are represented varies by park. Changes in season length and booking rules can affect comparisons. Searches that did not lead to a booking are outside the archive.</p>
     <p>{{GUIDE_EXAMPLE}} · <a href="{{SOURCE_URL}}#readme">Calculation guide and source code ↗</a></p>
     <p><a href="https://data.novascotia.ca/datasets/c6mf-qy4u">Provincial park entrances</a> (5 May 2026) locate the entrance to each park. Each card suggests the closest other park outside your pair by straight-line distance between entrances. Driving distances can be much longer. The map link opens OpenStreetMap with the entrance coordinates.</p>
-    <p>Contains information licensed under the <a href="https://support.novascotia.ca/services/open-data-portal-licence">Open Government Licence – Nova Scotia</a>. Filters run in your browser. Sharing the link includes the selected parks and filters.</p>
+    <p>Contains information licensed under the <a href="https://support.novascotia.ca/services/open-data-portal-licence">Open Government Licence – Nova Scotia</a>. Filters run in your browser. Sharing a race includes the year, parks, filters and whether to show the result. Your guess stays in this tab.</p>
   </details>
   <details id="more-provinces">
     <summary>Could your parks agency add another province?</summary>
