@@ -80,6 +80,12 @@ class LaunchTests(unittest.TestCase):
             markup = (folder / "index.html").read_text()
             cards = re.findall(r'<li data-region=".*?</li>', markup, re.S)
             self.assertEqual(len(cards), len(entries))
+            profiles = json.loads((ROOT / "scripts/park-links.json").read_text())
+            self.assertEqual(len(profiles), len(set(profiles.values())))
+            self.assertEqual(profiles["Kejimkujik National Park and National Historic Site"],
+                             "kejimkujik-national-park-and-historic-site")
+            self.assertNotIn("Glacier National Park", profiles)
+            self.assertNotIn("Mount Revelstoke National Park", profiles)
             seen = set()
             for entry in entries:
                 park, region = entry["park"], entry["region"]
@@ -87,6 +93,11 @@ class LaunchTests(unittest.TestCase):
                 card, = [card for card in map(unescape, cards)
                          if f'data-region="{region}"' in card
                          and f'>{park}</a>' in card and f'<p>{offers}</p>' in card]
+                if park in profiles:
+                    self.assertRegex(profiles[park], r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+                    self.assertIn(f'href="/parkvisits/places/{profiles[park]}/"', card)
+                else:
+                    self.assertNotIn("/parkvisits/", card)
                 if not entry["day"]:
                     self.assertIn("Date pending", card)
                     self.assertNotIn("download", card)

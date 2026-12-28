@@ -7,7 +7,7 @@ Race two RVs back from arrival. For August stays starting on a Friday or Saturda
 
 Choose the July RV example to compare Rissers Beach and Graves Island. For Friday or Saturday arrivals in 2011–2024, the median booking leads were 97 and 53 days. Choose Compare years to see how much that changed. In 2024 alone the two medians were 93 and 92 days. Save a chart, copy the link or print the comparison.
 
-Find Parks Canada reservation opening dates across all ten provinces, Yukon and the Northwest Territories. Filter by campground or activity, then save an all-day note with the published time. The separate historical comparison covers Nova Scotia provincial parks.
+Find Parks Canada reservation opening dates across all ten provinces, Yukon and the Northwest Territories. Filter by campground or activity, then save an all-day note with the published time. Choose Annual visits on a matched listing to see that place’s attendance history in Park Visits. The separate historical booking comparison covers Nova Scotia provincial parks.
 
 Use the booking season mosaic in any park guide to see which arrival months were busiest and how far ahead campers booked. Select a month for its exact split, filter to RVs on Friday or Saturday, or give all months equal width to inspect the quieter ones. The range between the two quartiles covers the middle half of recorded bookings. The return link preserves the comparison park and your selections.
 
@@ -15,6 +15,12 @@ The Nova Scotia BurnSafe map and provincial park rules are linked beside the tri
 Choose Long weekends for a year-by-year comparison. At Rissers Beach in 2024, the median booking lead for Labour Day weekend was 52 days, against 12 days on the two neighbouring weekends combined.
 The four trip comparisons put parks side by side. For example, at Porters Lake in August 2024, RV stays starting on Fridays and Saturdays had a median booking lead of 104 days. For Sunday through Thursday starts it was five days. Select either figure to check other years before planning.
 <!-- /coolcode:guide -->
+
+## Parks Canada reservations and visits
+
+[Banff attendance history](https://coolcode.ca/parkvisits/places/banff-national-park/) and [Banff reservation openings](https://coolcode.ca/campcalendar/booking-dates/#park=Banff+National+Park) link in both directions. The `#park=` link matches the park heading, including every listing for that park. Editing the search restores the wider `#q=` search across activities and locations. Fiscal-year attendance includes repeat visits and cannot predict campsite availability.
+
+Both projects build offline from the same reviewed `scripts/park-links.json` file. When updating the schedule, match each park name in Camp Calendar’s `web/data/launches.json` to its published Park Visits `places/` slug. Check both directions before updating the file in both projects. Kejimkujik, Mingan and Trent–Severn have different labels in the two sources. Mount Revelstoke and Glacier have a combined attendance record, so neither individual listing gets a site link. A new listing without a reviewed match keeps the general directory link.
 
 ## RV booking race
 

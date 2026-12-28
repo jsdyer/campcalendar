@@ -191,6 +191,7 @@ def build_launches(stage):
     validate(data)
     folder = stage / "booking-dates"
     regions = sorted({r["region"] for r in data["rows"]})
+    profiles = json.loads(Path(__file__).with_name("park-links.json").read_text())
     cards = []
     for r in sorted(data["rows"], key=lambda r: (r["day"] or "9999", r["park"])):
         label, save = "Date pending", ""
@@ -203,10 +204,20 @@ def build_launches(stage):
             name = f'Save date (.ics) for {r["park"]}, {r["region"]}, {r["offers"][0]}, {d:%B} {d.day}, {d.year}'
             save = f'<a download href="./{calendar(folder,r,data["checked"])}" aria-label="{escape(name)}">Save date (.ics)</a>'
         queue = " · Queue announced" if r["queue"] else ""
+        # Link only reviewed single-site matches. The attendance record for
+        # Mount Revelstoke & Glacier combines two different reservation sites.
+        history = ""
+        key = profiles.get(r["park"])
+        if key:
+            history = (
+                f'<a class="visits" href="/parkvisits/places/{key}/" '
+                f'aria-label="Annual visits to {escape(r["park"])} in Park Visits">'
+                'Annual visits →</a>'
+            )
         cards.append(
             f"""<li data-region="{escape(r["region"])}">
 <div><h2><a href="{escape(r["url"])}">{escape(r["park"])}</a></h2>
-<span class="region">{escape(r["region"])}{queue}</span><p>{escape(" · ".join(r["offers"]))}</p></div>
+<span class="region">{escape(r["region"])}{queue}</span> {history}<p>{escape(" · ".join(r["offers"]))}</p></div>
 <div class="opening"><strong>{label}</strong> {save}</div></li>"""
         )
     path = folder / "index.html"

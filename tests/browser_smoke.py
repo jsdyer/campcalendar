@@ -226,6 +226,23 @@ def main():
                 page.fill("#launch-filters [name=q]", "Keji")
                 assert page.locator("#dates li:visible").count() == 1
                 assert "Kejimkujik" in page.inner_text("#dates li:visible")
+                assert page.locator("#dates li:visible a.visits").get_attribute("href") == (
+                    "/parkvisits/places/kejimkujik-national-park-and-historic-site/")
+                page.goto(base + "booking-dates/#park=Banff+National+Park")
+                page.wait_for_selector("#dates li:visible h2 a:text('Banff National Park')")
+                links = page.locator("#dates li:visible a.visits")
+                assert links.count() == page.locator("#dates li:visible").count()
+                assert all(link.get_attribute("href") == "/parkvisits/places/banff-national-park/"
+                           for link in links.all())
+                page.select_option("#launch-filters [name=region]", "Alberta")
+                assert page.url.endswith("#park=Banff+National+Park&region=Alberta")
+                page.reload()
+                page.locator("#launch-filters").wait_for()
+                assert page.input_value("[name=q]") == "Banff National Park"
+                page.select_option("#launch-filters [name=region]", "")
+                page.fill("#launch-filters [name=q]", "annual visits")
+                assert page.url.endswith("#q=annual+visits")
+                assert page.locator("#dates li:visible").count() == 0
                 page.goto(base)
                 page.locator('a[href="./booking-dates/"]').click()
                 page.locator('[name=q]').fill('petit gaspe')

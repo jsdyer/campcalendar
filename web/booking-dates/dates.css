@@ -16,12 +16,18 @@
 #dates li p { margin:.5rem 0 0 }
 #dates h2 { margin:0 0 .2rem;font:1.45rem/1.2 Georgia,serif }
 .region { color:#46584d }
+#dates .visits { display:inline-block;margin-inline-start:.4rem;padding:.7rem 0;min-height:44px;font-size:.9rem;font-weight:650 }
 .opening { border-inline-start:3px solid #b7cfae;padding-inline-start:1rem;align-self:start }
 .opening strong,.earlier { display:block }
 .earlier { color:#69532c;font-size:.85rem;font-weight:650 }
 .opening a { display:inline-block;padding:.65rem 0;min-height:44px;font-weight:650 }
 footer { border-top:1px solid var(--rule);padding-bottom:1rem }
 @media(max-width:650px){
+  .hero { padding:.85rem 0 }
+  .hero p { font-size:1rem;margin-top:.4rem }
+  #launch-filters { gap:.6rem;margin:.6rem 0 }
+  .context,.notes,#launch-count { margin-block:.55rem }
+  #dates { margin-top:.5rem }
   #dates li { grid-template-columns:1fr;gap:.7rem }
   .opening { padding-inline-start:.65rem }
   .opening a { padding-bottom:.5rem }
